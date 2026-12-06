@@ -49,10 +49,13 @@
         </a>
 
         <!-- Desktop Menu -->
-        <div class="hidden md:flex items-center gap-5">
+        <div class="hidden lg:flex items-center gap-5">
           <a href="#beranda" class="text-sm font-semibold text-stone-600 hover:text-amber-600 transition">Beranda</a>
-          <a href="#culture-quest" class="text-sm font-semibold text-stone-600 hover:text-indigo-600 transition">AI & Culture Quest</a>
-          <a href="#umkm" class="text-sm font-semibold text-stone-600 hover:text-emerald-600 transition">Katalog & Bundling</a>
+          <a href="#culture-quest" class="text-sm font-semibold text-stone-600 hover:text-indigo-600 transition">AI & Quest</a>
+          <a href="#umkm" class="text-sm font-semibold text-stone-600 hover:text-emerald-600 transition">Katalog</a>
+          <a href="#kreator-afiliasi" class="text-sm font-semibold text-rose-600 hover:text-rose-700 transition flex items-center gap-1">
+            <i class="fab fa-tiktok text-xs"></i> Kreator 3%
+          </a>
           <a href="#kas-komunitas" class="text-sm font-semibold text-stone-600 hover:text-amber-600 transition">Kas 2%</a>
           <a href="#ruang-umkm" class="text-sm font-semibold text-indigo-600 hover:text-indigo-700 transition flex items-center gap-1.5">
             <i class="fas fa-lock text-xs" id="nav-lock-icon"></i> Ruang UMKM
@@ -77,7 +80,7 @@
         </div>
 
         <!-- Mobile menu button -->
-        <div class="flex items-center gap-2 md:hidden">
+        <div class="flex items-center gap-2 lg:hidden">
           <button onclick="bukaModalCheckout()" class="relative bg-emerald-600 text-white px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
             <i class="fab fa-whatsapp"></i>
             <span id="cart-badge-mobile">0</span>
@@ -90,13 +93,14 @@
     </div>
 
     <!-- Mobile menu -->
-    <div class="md:hidden bg-white border-t border-stone-100 hidden px-5 py-5 shadow-xl" id="mobile-menu">
+    <div class="lg:hidden bg-white border-t border-stone-100 hidden px-5 py-5 shadow-xl" id="mobile-menu">
       <div class="flex flex-col space-y-2.5">
         <a href="#beranda" class="py-2 px-3 rounded-xl text-sm font-medium text-stone-700 hover:bg-amber-50" onclick="toggleMobileMenu()">🏠 Beranda</a>
         <a href="#culture-quest" class="py-2 px-3 rounded-xl text-sm font-semibold text-indigo-700 bg-indigo-50/70" onclick="toggleMobileMenu()">🧭 AI Sejarah & Culture Quest</a>
         <a href="#umkm" class="py-2 px-3 rounded-xl text-sm font-medium text-stone-700 hover:bg-amber-50" onclick="toggleMobileMenu()">🌱 Katalog Eco & Bundling</a>
+        <a href="#kreator-afiliasi" class="py-2 px-3 rounded-xl text-sm font-semibold text-rose-700 bg-rose-50/70" onclick="toggleMobileMenu()">🎬 MojoRasa Kreator (Komisi 3%)</a>
         <a href="#kas-komunitas" class="py-2 px-3 rounded-xl text-sm font-semibold text-amber-700 bg-amber-50/70" onclick="toggleMobileMenu()">🤝 Kas Komunitas (2%)</a>
-        <a href="#ruang-umkm" class="py-2 px-3 rounded-xl text-sm font-semibold text-indigo-700 bg-indigo-50/70" onclick="toggleMobileMenu()">🔒 Ruang Khusus UMKM</a>
+        <a href="#ruang-umkm" class="py-2 px-3 rounded-xl text-sm font-semibold text-indigo-700 bg-indigo-50/70" onclick="toggleMobileMenu()">🔒 Ruang Khusus UMKM & PRO</a>
         <div id="mobile-auth-area" class="pt-2 border-t border-stone-100">
           <button onclick="toggleMobileMenu(); bukaModalLoginUMKM();" class="w-full bg-stone-900 text-white py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2">
             <i class="fas fa-store text-amber-400"></i> Login Mitra UMKM
@@ -106,15 +110,27 @@
     </div>
   </nav>
 
+  <!-- BANNER REFERRAL KREATOR AKTIF (MUNCUL JIKA PEMBELI AKSES LEWAT LINK KREATOR) -->
+  <div id="kreator-ref-banner" class="hidden bg-gradient-to-r from-rose-600 to-pink-600 text-white px-4 py-2 text-xs font-semibold">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <i class="fab fa-tiktok"></i>
+        <span>Kamu mendukung Kreator Lokal: <strong id="active-kreator-name">@kuliner_mojokerto</strong> (Komisi 3% otomatis tercatat saat order WA)</span>
+      </div>
+      <button onclick="hapusRefKreator()" class="text-white/80 hover:text-white underline text-[11px]">Hapus Ref</button>
+    </div>
+  </div>
+
   <!-- BANNER STATUS AKTIF JIKA LOGIN SEBAGAI UMKM -->
   <div id="umkm-session-banner" class="hidden bg-gradient-to-r from-amber-600 to-orange-600 text-white px-4 py-2.5 text-xs font-semibold">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <span class="bg-white/20 px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase">Mode Mitra UMKM Aktif</span>
         <span id="session-umkm-name">Warung Mak Tun (Ketua Paguyuban)</span>
+        <span id="session-pro-badge" class="hidden bg-stone-950 text-amber-400 px-2 py-0.5 rounded-full text-[10px] font-extrabold">👑 MOJORASA PRO</span>
       </div>
       <div class="flex items-center gap-3">
-        <a href="#ruang-umkm" class="underline hover:text-amber-100">Buka Dashboard & Server UMKM</a>
+        <a href="#ruang-umkm" class="underline hover:text-amber-100">Buka Dashboard, PRO & Server UMKM</a>
         <button onclick="logoutUMKM()" class="bg-stone-950/30 hover:bg-stone-950/50 px-3 py-1 rounded-lg font-bold transition">
           Keluar (Logout)
         </button>
@@ -139,14 +155,14 @@
             <span>Lestarikan Rasa & Bumi</span>
           </h1>
           <p class="text-base sm:text-lg text-stone-600 leading-relaxed mb-8 max-w-xl">
-            Platform kuliner Mojokerto berbasis <strong class="text-stone-800">Direct-WhatsApp</strong> tanpa potongan aplikasi mencekik, dilengkapi <strong class="text-emerald-700">Eco-Rating</strong>, <strong class="text-amber-700">Kas Komunitas 2%</strong>, dan <strong class="text-indigo-700">AI Culture Quest</strong> untuk pembeli, serta <strong class="text-stone-900">Ruang Koperasi Privat</strong> khusus mitra UMKM.
+            Platform kuliner Mojokerto berbasis <strong class="text-stone-800">Direct-WhatsApp</strong> tanpa potongan aplikasi mencekik, dilengkapi <strong class="text-emerald-700">Eco-Rating</strong>, <strong class="text-rose-600">Afiliasi Kreator 3%</strong>, <strong class="text-indigo-700">AI Culture Quest</strong> untuk pembeli, serta <strong class="text-amber-700">MojoRasa PRO & Ruang Koperasi</strong> khusus mitra UMKM.
           </p>
           <div class="flex flex-wrap items-center gap-4 mb-10">
             <a href="#umkm" class="bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white px-8 py-4 rounded-full text-sm font-bold transition-all duration-300 shadow-lg shadow-emerald-600/25 hover:-translate-y-0.5 flex items-center gap-2.5">
               <i class="fab fa-whatsapp text-base"></i> Pesan Kuliner (Pembeli)
             </a>
             <button onclick="bukaModalLoginUMKM()" class="bg-stone-900 hover:bg-stone-800 text-white px-7 py-4 rounded-full text-sm font-bold transition-all flex items-center gap-2.5 shadow-md">
-              <i class="fas fa-store text-amber-400"></i> Portal Mitra UMKM
+              <i class="fas fa-crown text-amber-400"></i> Portal UMKM & PRO
             </button>
           </div>
 
@@ -157,12 +173,12 @@
               <p class="text-xs text-stone-500 font-medium">Order Langsung via WA</p>
             </div>
             <div>
-              <p class="text-lg font-extrabold text-amber-600">2% Kas</p>
-              <p class="text-xs text-stone-500 font-medium">Dana Gotong Royong</p>
+              <p class="text-lg font-extrabold text-rose-600">3% Komisi</p>
+              <p class="text-xs text-stone-500 font-medium">MojoRasa Kreator</p>
             </div>
             <div>
-              <p class="text-lg font-extrabold text-teal-600">SDG 12</p>
-              <p class="text-xs text-stone-500 font-medium">Eco-Rating & Bundling</p>
+              <p class="text-lg font-extrabold text-amber-600">2% Kas</p>
+              <p class="text-xs text-stone-500 font-medium">Dana Gotong Royong</p>
             </div>
           </div>
         </div>
@@ -361,9 +377,26 @@
     </section>
 
     <!-- ============================================================ -->
-    <!-- ===== 2 & 4. KATALOG UMKM DIRECT WA + ECO-RATING (PEMBELI) === -->
+    <!-- ===== 2 & 4. KATALOG UMKM DIRECT WA + PRO PRIORITY ========== -->
     <!-- ============================================================ -->
     <section class="mb-24 scroll-mt-24" id="umkm">
+      <!-- Banner Promo Kustomisasi Katalog (Aktif jika ada Mitra MojoRasa PRO) -->
+      <div id="pro-catalog-banner" class="hidden mb-8 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 rounded-3xl p-6 sm:p-7 text-stone-950 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-stone-950 text-amber-400 flex items-center justify-center text-xl shrink-0">
+            <i class="fas fa-crown"></i>
+          </div>
+          <div>
+            <span class="bg-stone-950 text-amber-400 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">Etalase Unggulan MojoRasa PRO</span>
+            <h3 id="pro-banner-headline" class="font-extrabold text-lg sm:text-xl text-stone-950 mt-1">Promo Spesial Warung Mak Tun — Gratis Sambal Ulek Ekstra!</h3>
+            <p id="pro-banner-sub" class="text-xs font-semibold text-stone-900/85">Kustomisasi Katalog & Priority Listing aktif. Produk unggulan tampil paling atas!</p>
+          </div>
+        </div>
+        <a id="pro-banner-video-link" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="bg-stone-950 hover:bg-stone-800 text-white px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 shrink-0 transition">
+          <i class="fas fa-play-circle text-amber-400"></i> Tonton Video Profil Toko
+        </a>
+      </div>
+
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
         <div>
           <span class="inline-flex items-center gap-1.5 px-4 py-1.5 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold tracking-wider mb-3">
@@ -489,6 +522,112 @@
     </section>
 
     <!-- ============================================================ -->
+    <!-- ===== MOJORASA KREATOR: AFILIASI KONTEN KULINER 3% ========= -->
+    <!-- ============================================================ -->
+    <section id="kreator-afiliasi" class="mb-24 scroll-mt-24">
+      <div class="bg-gradient-to-br from-rose-950 via-stone-900 to-amber-950 rounded-[2.5rem] p-8 sm:p-12 text-white relative overflow-hidden shadow-2xl border border-rose-500/20">
+        <div class="absolute -top-20 -right-20 w-80 h-80 bg-rose-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Kiri: Penjelasan & 3 Langkah Kreator -->
+          <div class="lg:col-span-6">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 bg-rose-500/20 border border-rose-400/30 text-rose-300 rounded-full text-xs font-bold tracking-wider mb-4">
+              <i class="fab fa-tiktok"></i> PROGRAM AFILIASI KONTEN • KOMISI 3% PER TRANSAKSI
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold leading-tight mb-3">
+              JADI MOJORASA KREATOR, <span class="text-amber-400">CUAN DARI KONTEN!</span>
+            </h2>
+            <p class="text-stone-300 text-sm sm:text-base leading-relaxed mb-7">
+              Hobi kuliner & bikin TikTok / Reels? Saatnya dibayar! Lestarikan budaya kuliner Mojokerto sekaligus raih penghasilan tambahan dari setiap review yang kamu bagikan.
+            </p>
+
+            <!-- 3 Langkah Cara Kerja -->
+            <div class="space-y-3.5">
+              <div class="flex items-start gap-3.5 bg-white/5 border border-white/10 rounded-2xl p-4">
+                <div class="w-8 h-8 rounded-xl bg-rose-500 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</div>
+                <div>
+                  <h4 class="font-bold text-sm text-white">Daftar & Dapatkan Link Afiliasi Eksklusif</h4>
+                  <p class="text-xs text-stone-400 mt-0.5">Buat username kreator kamu langsung di sebelah kanan dan dapatkan link unik dalam hitungan detik.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 bg-white/5 border border-white/10 rounded-2xl p-4">
+                <div class="w-8 h-8 rounded-xl bg-amber-500 text-stone-950 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</div>
+                <div>
+                  <h4 class="font-bold text-sm text-white">Review Kuliner Lokal & Share Link Kamu</h4>
+                  <p class="text-xs text-stone-400 mt-0.5">Upload video ulasan Onde-onde, Sambel Wader, atau Sate Keong di TikTok/IG dan tempelkan link afiliasimu.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 bg-white/5 border border-white/10 rounded-2xl p-4">
+                <div class="w-8 h-8 rounded-xl bg-emerald-500 text-stone-950 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</div>
+                <div>
+                  <h4 class="font-bold text-sm text-white">Dapat Komisi 3% Setiap Ada Transaksi dari Link-mu!</h4>
+                  <p class="text-xs text-stone-400 mt-0.5">Setiap pesanan WhatsApp yang masuk melalui link referral kamu otomatis mencatat komisi 3% untuk kreator.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kanan: Generator Link Afiliasi & Kalkulator Cuan Kreator -->
+          <div class="lg:col-span-6 bg-white text-stone-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-stone-100">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-600 bg-rose-50 px-2.5 py-1 rounded-full">Gratis Pendaftaran</span>
+                <h3 class="font-bold text-lg text-stone-900 mt-1">Buat Link Afiliasi Kreator</h3>
+              </div>
+              <div class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg">
+                <i class="fas fa-link"></i>
+              </div>
+            </div>
+
+            <form onsubmit="buatLinkKreator(event)" class="space-y-3.5 mb-5">
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">Username TikTok / Instagram Kreator</label>
+                <input type="text" id="kreator-username-input" required placeholder="Contoh: @dinda_kuliner_mjk" class="w-full border border-stone-200 bg-stone-50 rounded-xl px-3.5 py-2.5 text-xs font-semibold focus:outline-none focus:border-rose-500">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">Nomor WhatsApp / Dana Pencairan Komisi</label>
+                <input type="text" id="kreator-wa-input" required placeholder="Contoh: 081234567890" class="w-full border border-stone-200 bg-stone-50 rounded-xl px-3.5 py-2.5 text-xs font-semibold focus:outline-none focus:border-rose-500">
+              </div>
+              <button type="submit" class="w-full bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 text-white font-extrabold py-3 rounded-xl text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2">
+                <i class="fas fa-magic"></i> Generate Link Afiliasi Eksklusif
+              </button>
+            </form>
+
+            <!-- Hasil Link Afiliasi Kreator -->
+            <div id="kreator-link-result" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-4 mb-5">
+              <p class="text-[11px] font-bold text-rose-800 mb-1.5">🎉 Link Afiliasi Eksklusif Kamu Siap Disebar:</p>
+              <div class="flex items-center gap-2">
+                <input type="text" id="kreator-generated-url" readonly class="flex-1 bg-white border border-rose-200 rounded-xl px-3 py-2 text-xs font-mono text-stone-800">
+                <button type="button" onclick="salinLinkKreator()" class="bg-stone-900 hover:bg-stone-800 text-white font-bold px-3.5 py-2 rounded-xl text-xs shrink-0 transition">
+                  <i class="fas fa-copy mr-1"></i> Salin
+                </button>
+              </div>
+              <p class="text-[11px] text-rose-700 mt-2">
+                Mode preview referral aktif! Coba pesan kuliner di katalog atas, maka kode kreator <strong id="preview-ref-tag"></strong> akan otomatis tercatat di order WA.
+              </p>
+            </div>
+
+            <!-- Kalkulator Potensi Penghasilan Kreator (3%) -->
+            <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-4">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-bold text-stone-700">Simulasi Cuan Kreator (3%):</span>
+                <span id="kreator-sim-orders" class="text-xs font-extrabold text-rose-600">50 Transaksi/bln</span>
+              </div>
+              <input type="range" min="10" max="300" step="10" value="50" oninput="hitungSimulasiKreator(this.value)" class="w-full accent-rose-600 cursor-pointer mb-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-stone-500">Estimasi Pendapatan (rata-rata order Rp30K):</span>
+                <strong id="kreator-sim-income" class="text-sm font-extrabold text-emerald-700">Rp45.000 / bln</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
     <!-- ===== 3. TRANSPARANSI KAS KOMUNITAS 2% (PUBLIK) ===== -->
     <!-- ============================================================ -->
     <section id="kas-komunitas" class="mb-24 scroll-mt-24">
@@ -560,7 +699,7 @@
     </section>
 
     <!-- ============================================================ -->
-    <!-- ===== 5. PORTAL & SERVER KOMUNITAS KHUSUS MITRA UMKM ======= -->
+    <!-- ===== 5. PORTAL KHUSUS MITRA UMKM, MOJORASA PRO & SERVER ==== -->
     <!-- ============================================================ -->
     <section id="ruang-umkm" class="mb-16 scroll-mt-24">
       <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -569,47 +708,173 @@
             <i class="fas fa-shield-alt"></i> AREA KHUSUS MITRA UMKM TERVERIFIKASI
           </span>
           <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-stone-900">
-            Dashboard & Server Komunitas <span class="text-amber-600">UMKM Mojokerto</span>
+            Dashboard, <span class="text-amber-600">MojoRasa PRO</span> & Komunitas UMKM
           </h2>
           <p class="text-stone-600 text-sm mt-1">
-            Hanya dapat diakses oleh pelaku UMKM mitra melalui akun terverifikasi untuk mengelola katalog warung, kas koperasi 2%, dan koordinasi bundling internal.
+            Hanya dapat diakses oleh pelaku UMKM mitra melalui akun terverifikasi untuk mengelola katalog, fitur PRO, kas koperasi 2%, dan server komunitas.
           </p>
         </div>
       </div>
 
-      <!-- STATE A: BELUM LOGIN (TERKUNCI UNTUK PEMBELI) -->
-      <div id="umkm-locked-view" class="bg-gradient-to-br from-stone-900 via-stone-800 to-slate-900 rounded-[2.5rem] p-8 sm:p-14 text-white text-center relative overflow-hidden shadow-2xl border border-stone-700">
+      <!-- STATE A: BELUM LOGIN (TERKUNCI UNTUK PEMBELI, MENAMPILKAN TEASER MOJORASA PRO) -->
+      <div id="umkm-locked-view" class="bg-gradient-to-br from-stone-900 via-stone-800 to-slate-900 rounded-[2.5rem] p-8 sm:p-12 text-white relative overflow-hidden shadow-2xl border border-stone-700">
         <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#f59e0b 1px, transparent 1px); background-size: 24px 24px;"></div>
 
-        <div class="relative z-10 max-w-xl mx-auto">
-          <div class="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-400 flex items-center justify-center text-2xl mx-auto mb-5 shadow-lg">
-            <i class="fas fa-lock"></i>
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Kiri: Lock Info -->
+          <div class="lg:col-span-6 text-left">
+            <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-400 flex items-center justify-center text-xl mb-5 shadow-lg">
+              <i class="fas fa-lock"></i>
+            </div>
+            <span class="inline-block bg-white/10 text-amber-300 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+              Akses Terbatas • Khusus Pelaku UMKM
+            </span>
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold mb-3">
+              Ruang Internal Mitra UMKM MojoRasa
+            </h3>
+            <p class="text-stone-300 text-sm leading-relaxed mb-6">
+              Anda saat ini menjelajah sebagai <strong>Pembeli</strong>. Pelaku UMKM Mojokerto dapat login untuk mengakses <strong>Dashboard Warung</strong>, <strong>Upgrade MojoRasa PRO</strong>, serta <strong>Server Komunitas Koperasi</strong>.
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <button onclick="bukaModalLoginUMKM()" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold px-6 py-3.5 rounded-full text-sm flex items-center gap-2 shadow-lg transition">
+                <i class="fas fa-sign-in-alt"></i> Login Mitra UMKM Sekarang
+              </button>
+              <a href="https://wa.me/6285655882725?text=Halo%20Pengurus%20Paguyuban%20MojoRasa,%20saya%20pelaku%20UMKM%20Mojokerto%20ingin%20mendaftarkan%20akun%20mitra." target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-5 py-3.5 rounded-full text-xs sm:text-sm transition">
+                Daftar Mitra Baru
+              </a>
+            </div>
           </div>
-          <span class="inline-block bg-white/10 text-amber-300 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
-            Akses Terbatas • Khusus Anggota Koperasi UMKM
-          </span>
-          <h3 class="font-display text-2xl sm:text-3xl font-extrabold mb-3">
-            Ruang Internal Mitra UMKM MojoRasa
-          </h3>
-          <p class="text-stone-300 text-sm leading-relaxed mb-7">
-            Anda saat ini menjelajah sebagai <strong>Pembeli</strong>. Untuk masuk ke <strong>Server Komunitas (Channel Koperasi, Laporan Kas 2%, Kolaborasi Bundling)</strong> dan <strong>Kelola Menu Warung</strong>, silakan masuk menggunakan akun Mitra UMKM Mojokerto.
-          </p>
 
-          <div class="flex flex-wrap items-center justify-center gap-3">
-            <button onclick="bukaModalLoginUMKM()" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold px-7 py-3.5 rounded-full text-sm flex items-center gap-2 shadow-lg transition">
-              <i class="fas fa-sign-in-alt"></i> Login Mitra UMKM Sekarang
+          <!-- Kanan: Kartu Penawaran MOJORASA PRO (Rp 50.000/bulan) -->
+          <div class="lg:col-span-6 bg-gradient-to-br from-amber-500/15 to-orange-500/10 border border-amber-400/40 rounded-3xl p-6 sm:p-7 backdrop-blur-md">
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-amber-400 text-stone-950 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full flex items-center gap-1">
+                <i class="fas fa-crown"></i> Upgrade ke MOJORASA PRO!
+              </span>
+              <span class="text-right">
+                <strong class="text-xl sm:text-2xl font-extrabold text-amber-400">Rp 50.000</strong>
+                <span class="text-xs text-stone-300 block">/ bulan</span>
+              </span>
+            </div>
+            <p class="text-sm font-bold text-white mb-4">Bebas komisi transaksi, jualan makin gencar! Investasi kecil untuk lonjakan omzet!</p>
+
+            <ul class="space-y-3 text-xs sm:text-sm text-stone-200 mb-5">
+              <li class="flex items-start gap-2.5">
+                <i class="fas fa-chart-line text-amber-400 mt-1"></i>
+                <span><strong class="text-white">Smart Analytics:</strong> Pantau tren pencarian & perilaku pembeli secara real-time.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fas fa-arrow-up text-amber-400 mt-1"></i>
+                <span><strong class="text-white">Priority Listing:</strong> Toko & produk Anda muncul paling atas di pencarian katalog.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fas fa-photo-video text-amber-400 mt-1"></i>
+                <span><strong class="text-white">Kustomisasi Katalog:</strong> Pasang banner promo & video profil toko sendiri.</span>
+              </li>
+            </ul>
+
+            <button onclick="bukaModalLoginUMKM()" class="w-full bg-white/15 hover:bg-amber-500 hover:text-stone-950 text-amber-300 font-bold py-2.5 rounded-xl text-xs transition border border-amber-400/30">
+              Login Sebagai UMKM untuk Mengaktifkan MOJORASA PRO →
             </button>
-            <a href="https://wa.me/6285655882725?text=Halo%20Pengurus%20Paguyuban%20MojoRasa,%20saya%20pelaku%20UMKM%20Mojokerto%20ingin%20mendaftarkan%20akun%20mitra." target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-6 py-3.5 rounded-full text-xs sm:text-sm transition">
-              Daftar Jadi Mitra UMKM Baru
-            </a>
           </div>
         </div>
       </div>
 
-      <!-- STATE B: SUDAH LOGIN SEBAGAI UMKM (DASHBOARD WARUNG + SERVER KOMUNITAS DISCORD) -->
+      <!-- STATE B: SUDAH LOGIN SEBAGAI UMKM (MOJORASA PRO + DASHBOARD WARUNG + SERVER KOMUNITAS) -->
       <div id="umkm-unlocked-view" class="hidden space-y-8">
 
-        <!-- 1. DASHBOARD KELOLA WARUNG & KAS KOPERASI (KHUSUS UMKM) -->
+        <!-- 1. PANEL UPGRADE & FITUR MOJORASA PRO (Rp 50.000/bulan) -->
+        <div class="bg-gradient-to-br from-stone-900 via-amber-950 to-stone-900 text-white border border-amber-500/40 rounded-[2rem] p-6 sm:p-8 shadow-xl">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-white/10">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="bg-amber-400 text-stone-950 text-xs font-extrabold px-3 py-1 rounded-full flex items-center gap-1.5">
+                  <i class="fas fa-crown"></i> MOJORASA PRO
+                </span>
+                <span id="pro-status-pill" class="bg-white/10 text-stone-300 text-xs font-bold px-3 py-1 rounded-full">
+                  Status: Paket Reguler (Gratis)
+                </span>
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
+                Upgrade ke <span class="text-amber-400">MOJORASA PRO!</span>
+              </h3>
+              <p class="text-stone-300 text-xs sm:text-sm mt-1">
+                Bebas komisi transaksi, jualan makin gencar! Hanya <strong class="text-amber-300">Rp 50.000/bulan</strong> — investasi kecil untuk lonjakan omzet!
+              </p>
+            </div>
+
+            <div class="shrink-0">
+              <button id="btn-toggle-pro" onclick="toggleLanggananPro()" class="bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-stone-950 font-extrabold px-6 py-3.5 rounded-2xl text-xs sm:text-sm shadow-lg transition flex items-center gap-2">
+                <i class="fas fa-bolt"></i> Aktifkan MOJORASA PRO (Rp 50.000/bln)
+              </button>
+            </div>
+          </div>
+
+          <!-- 3 Fitur Utama MOJORASA PRO -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6">
+            <!-- Fitur PRO 1: Smart Analytics -->
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-amber-400 font-bold text-sm flex items-center gap-2">
+                  <i class="fas fa-chart-line"></i> Smart Analytics
+                </span>
+                <span class="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full font-bold">PRO</span>
+              </div>
+              <p class="text-xs text-stone-300 mb-3">Pantau tren pencarian & perilaku pembeli Mojokerto minggu ini:</p>
+              <div id="pro-analytics-content" class="bg-black/40 rounded-xl p-3 text-xs space-y-1.5 border border-white/5">
+                <div class="flex justify-between">
+                  <span class="text-stone-400">Kata Kunci Teratas:</span>
+                  <strong class="text-emerald-400">"Onde-onde besek" (+42%)</strong>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-stone-400">Jam Ramai Pembeli:</span>
+                  <strong class="text-amber-300">11.30 - 13.00 WIB</strong>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-stone-400">Konversi Klik WA:</span>
+                  <strong class="text-white">68% Pengunjung Order</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fitur PRO 2: Priority Listing -->
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-amber-400 font-bold text-sm flex items-center gap-2">
+                    <i class="fas fa-arrow-up"></i> Priority Listing
+                  </span>
+                  <span class="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full font-bold">PRO</span>
+                </div>
+                <p class="text-xs text-stone-300 mb-3">
+                  Toko & menu Anda otomatis dipin di <strong>urutan paling atas</strong> katalog pembeli dengan mahkota <strong>PRO Priority</strong>.
+                </p>
+              </div>
+              <div id="pro-priority-status" class="bg-black/40 rounded-xl p-3 text-xs text-stone-400 border border-white/5">
+                Aktifkan MOJORASA PRO untuk menaikkan posisi toko Anda ke baris #1 katalog.
+              </div>
+            </div>
+
+            <!-- Fitur PRO 3: Kustomisasi Katalog -->
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-amber-400 font-bold text-sm flex items-center gap-2">
+                  <i class="fas fa-photo-video"></i> Kustomisasi Katalog
+                </span>
+                <span class="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full font-bold">PRO</span>
+              </div>
+              <form onsubmit="simpanKustomisasiPro(event)" class="space-y-2">
+                <input type="text" id="pro-custom-banner-input" placeholder="Teks Banner Promo Toko Anda..." class="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-stone-400">
+                <input type="url" id="pro-custom-video-input" placeholder="Link Video Profil TikTok/YouTube..." class="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-stone-400">
+                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold py-2 rounded-xl text-xs transition">
+                  Pasang Banner & Video Profil
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. DASHBOARD KELOLA WARUNG & KAS KOPERASI (KHUSUS UMKM) -->
         <div class="bg-white border border-amber-200 rounded-[2rem] p-6 sm:p-8 shadow-lg">
           <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-stone-100">
             <div class="flex items-center gap-3">
@@ -667,7 +932,7 @@
           </div>
         </div>
 
-        <!-- 2. SERVER KOMUNITAS UMKM ALA DISCORD (KHUSUS UMKM LOGIN) -->
+        <!-- 3. SERVER KOMUNITAS UMKM ALA DISCORD (KHUSUS UMKM LOGIN) -->
         <div class="bg-[#1e1f22] text-slate-200 rounded-[2rem] overflow-hidden shadow-2xl border border-slate-800 grid grid-cols-1 lg:grid-cols-12 min-h-[540px]">
 
           <!-- KOLOM 1: Sidebar Server & Channels (3 Kolom) -->
@@ -829,8 +1094,8 @@
   <footer class="bg-stone-950 text-stone-400 pt-12 pb-8 border-t border-stone-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <span class="text-white font-extrabold text-xl tracking-tight">MOJO<span class="text-amber-500">RASA</span></span>
-      <p class="text-xs text-stone-400 mt-1.5 mb-4">Koperasi Digital & Ekonomi Gotong Royong UMKM Mojokerto (SDG 12)</p>
-      <p class="text-[11px] text-stone-500">© 2026 MojoRasa — Portal Pembeli & Ruang Internal Mitra UMKM</p>
+      <p class="text-xs text-stone-400 mt-1.5 mb-4">Koperasi Digital, Afiliasi Kreator & Ekonomi Gotong Royong UMKM Mojokerto (SDG 12)</p>
+      <p class="text-[11px] text-stone-500">© 2026 MojoRasa — Portal Pembeli, MojoRasa Kreator & Ruang Mitra UMKM PRO</p>
     </div>
   </footer>
 
@@ -844,13 +1109,13 @@
           </div>
           <div>
             <h3 class="font-bold text-base text-stone-900">Login Khusus Mitra UMKM</h3>
-            <p class="text-[11px] text-stone-500">Masuk ke Dashboard & Server Koperasi</p>
+            <p class="text-[11px] text-stone-500">Masuk ke Dashboard, PRO & Server Koperasi</p>
           </div>
         </div>
         <button onclick="tutupModalLoginUMKM()" class="text-stone-400 hover:text-stone-700 text-2xl leading-none">&times;</button>
       </div>
 
-      <!-- Tombol 1-Klik Login Demo untuk Presentasi / Testing -->
+      <!-- Tombol 1-Klik Login Demo -->
       <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 mb-5">
         <p class="text-[11px] font-bold text-amber-800 mb-2"><i class="fas fa-bolt mr-1"></i> Akses Cepat Akun Mitra Terdaftar:</p>
         <div class="grid grid-cols-2 gap-2">
@@ -923,6 +1188,10 @@
         <div class="flex justify-between text-amber-800 font-semibold">
           <span>Alokasi Kas Komunitas (2%):</span>
           <span id="checkout-kas">Rp0</span>
+        </div>
+        <div id="row-komisi-kreator" class="hidden justify-between text-rose-700 font-semibold">
+          <span>Komisi Kreator Afiliasi (<span id="checkout-kreator-name">@kreator</span> • 3%):</span>
+          <span id="checkout-komisi-kreator">Rp0</span>
         </div>
         <div class="pt-2 border-t border-amber-200 flex justify-between text-sm font-extrabold text-stone-900">
           <span>Total Bayar ke UMKM:</span>
@@ -1029,6 +1298,8 @@
 
     let produkUMKM = JSON.parse(localStorage.getItem('mojorasa_produk_umkm')) || defaultProdukUMKM;
     let currentUMKM = JSON.parse(localStorage.getItem('mojorasa_logged_umkm')) || null;
+    let proStatusMap = JSON.parse(localStorage.getItem('mojorasa_pro_map')) || {};
+    let proCustomBanner = JSON.parse(localStorage.getItem('mojorasa_pro_banner')) || null;
 
     // ==================== HELPER NOTIFIKASI & FORMAT ====================
     function formatRupiah(angka) {
@@ -1041,14 +1312,14 @@
       el.className = `${warna} text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl toast-enter flex items-center gap-2`;
       el.innerHTML = pesan;
       container.appendChild(el);
-      setTimeout(() => el.remove(), 3200);
+      setTimeout(() => el.remove(), 3400);
     }
 
     function toggleMobileMenu() {
       document.getElementById('mobile-menu').classList.toggle('hidden');
     }
 
-    // ==================== SISTEM LOGIN & PEMISAHAN ROLE UMKM VS PEMBELI ====================
+    // ==================== SISTEM LOGIN & MOJORASA PRO ====================
     function bukaModalLoginUMKM() {
       document.getElementById('login-error-msg').classList.add('hidden');
       const modal = document.getElementById('modal-login-umkm');
@@ -1094,6 +1365,56 @@
       showToast('<i class="fas fa-sign-out-alt text-amber-400"></i> Anda keluar dari Mode Mitra UMKM (Kembali ke Mode Pembeli).');
     }
 
+    function toggleLanggananPro() {
+      if (!currentUMKM) return;
+      const isPro = !!proStatusMap[currentUMKM.wa];
+      if (!isPro) {
+        proStatusMap[currentUMKM.wa] = true;
+        if (!proCustomBanner) {
+          proCustomBanner = {
+            headline: `Promo Unggulan ${currentUMKM.nama} — Pesan Sekarang Gratis Lalapan & Sambal Ekstra!`,
+            videoUrl: 'https://www.tiktok.com',
+            owner: currentUMKM.nama
+          };
+          localStorage.setItem('mojorasa_pro_banner', JSON.stringify(proCustomBanner));
+        }
+        showToast(`<i class="fas fa-crown text-amber-400"></i> Selamat! ${currentUMKM.nama} resmi aktif di MOJORASA PRO (Rp 50.000/bln)!`, 'bg-amber-800');
+      } else {
+        delete proStatusMap[currentUMKM.wa];
+        showToast('Status langganan MOJORASA PRO dinonaktifkan.');
+      }
+      localStorage.setItem('mojorasa_pro_map', JSON.stringify(proStatusMap));
+      terapkanStatusAuth();
+      renderKatalogUMKM('all');
+    }
+
+    function simpanKustomisasiPro(e) {
+      e.preventDefault();
+      if (!currentUMKM) return;
+      if (!proStatusMap[currentUMKM.wa]) {
+        showToast('<i class="fas fa-crown text-amber-400"></i> Aktifkan paket MOJORASA PRO terlebih dahulu untuk memasang banner kustom!', 'bg-stone-900');
+        return;
+      }
+      const headline = document.getElementById('pro-custom-banner-input').value.trim() || `Promo Spesial ${currentUMKM.nama}!`;
+      const videoUrl = document.getElementById('pro-custom-video-input').value.trim() || 'https://www.tiktok.com';
+      proCustomBanner = { headline, videoUrl, owner: currentUMKM.nama };
+      localStorage.setItem('mojorasa_pro_banner', JSON.stringify(proCustomBanner));
+      renderProBannerKatalog();
+      showToast('<i class="fas fa-check-circle text-emerald-400"></i> Banner promo & video profil toko berhasil dipasang di katalog pembeli!', 'bg-emerald-800');
+    }
+
+    function renderProBannerKatalog() {
+      const bannerEl = document.getElementById('pro-catalog-banner');
+      const adaProAktif = Object.keys(proStatusMap).length > 0;
+      if (adaProAktif && proCustomBanner) {
+        bannerEl.classList.remove('hidden');
+        document.getElementById('pro-banner-headline').innerText = proCustomBanner.headline;
+        document.getElementById('pro-banner-video-link').href = proCustomBanner.videoUrl;
+      } else {
+        bannerEl.classList.add('hidden');
+      }
+    }
+
     function terapkanStatusAuth() {
       const lockedView = document.getElementById('umkm-locked-view');
       const unlockedView = document.getElementById('umkm-unlocked-view');
@@ -1103,7 +1424,6 @@
       const navLockIcon = document.getElementById('nav-lock-icon');
 
       if (currentUMKM) {
-        // Mode Mitra UMKM Aktif
         lockedView.classList.add('hidden');
         unlockedView.classList.remove('hidden');
         sessionBanner.classList.remove('hidden');
@@ -1112,6 +1432,29 @@
         document.getElementById('session-umkm-name').innerText = `${currentUMKM.nama} • ${currentUMKM.role}`;
         document.getElementById('dashboard-umkm-title').innerText = `Panel Warung: ${currentUMKM.nama}`;
         document.getElementById('dashboard-umkm-subtitle').innerText = `Role: ${currentUMKM.role} • Lokasi: ${currentUMKM.lokasi}`;
+
+        // Status PRO
+        const isPro = !!proStatusMap[currentUMKM.wa];
+        const sessionProBadge = document.getElementById('session-pro-badge');
+        const proStatusPill = document.getElementById('pro-status-pill');
+        const btnTogglePro = document.getElementById('btn-toggle-pro');
+        const proPriorityStatus = document.getElementById('pro-priority-status');
+
+        if (isPro) {
+          sessionProBadge.classList.remove('hidden');
+          proStatusPill.className = 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-extrabold px-3 py-1 rounded-full';
+          proStatusPill.innerText = '✓ Status: MOJORASA PRO AKTIF (Rp 50.000/bln)';
+          btnTogglePro.innerHTML = '<i class="fas fa-check-circle"></i> MOJORASA PRO Aktif (Klik untuk Nonaktifkan)';
+          proPriorityStatus.className = 'bg-emerald-500/15 border border-emerald-400/30 rounded-xl p-3 text-xs text-emerald-200';
+          proPriorityStatus.innerHTML = '👑 <strong>Priority Listing Aktif!</strong> Seluruh produk milik <strong>' + currentUMKM.nama + '</strong> tampil di posisi teratas katalog.';
+        } else {
+          sessionProBadge.classList.add('hidden');
+          proStatusPill.className = 'bg-white/10 text-stone-300 text-xs font-bold px-3 py-1 rounded-full';
+          proStatusPill.innerText = 'Status: Paket Reguler (Gratis)';
+          btnTogglePro.innerHTML = '<i class="fas fa-bolt"></i> Aktifkan MOJORASA PRO (Rp 50.000/bln)';
+          proPriorityStatus.className = 'bg-black/40 rounded-xl p-3 text-xs text-stone-400 border border-white/5';
+          proPriorityStatus.innerHTML = 'Aktifkan MOJORASA PRO untuk menaikkan posisi toko Anda ke baris #1 katalog.';
+        }
 
         // Update identitas di Server Komunitas Discord
         document.getElementById('discord-user-avatar').innerText = currentUMKM.avatar;
@@ -1130,7 +1473,6 @@
           </button>
         `;
       } else {
-        // Mode Pembeli (Default)
         lockedView.classList.remove('hidden');
         unlockedView.classList.add('hidden');
         sessionBanner.classList.add('hidden');
@@ -1148,6 +1490,7 @@
           </button>
         `;
       }
+      renderProBannerKatalog();
     }
 
     // Aksi Khusus Mitra UMKM: Tambah Menu Baru
@@ -1202,7 +1545,6 @@
       localStorage.setItem('mojorasa_log_kas', JSON.stringify(logKas));
       renderKasKomunitas();
 
-      // Otomatis kirim pengumuman ke channel #laporan-kas-2-persen
       discordMessages.kas.push({
         sender: currentUMKM.nama,
         role: currentUMKM.role,
@@ -1211,11 +1553,72 @@
         time: 'Baru saja',
         text: `📤 Pencairan Kas Koperasi sebesar ${formatRupiah(nominal)} untuk keperluan: "${ket}". Sisa saldo kas: ${formatRupiah(saldoKas)}.`
       });
-      localStorage.setItem('mojorasa_discord_msgs', JSON.stringify(discordMessages));
+      localStorage.setItem('mojorasa_discord_msgs_v2', JSON.stringify(discordMessages));
       pilihChannelDiscord('kas');
 
       e.target.reset();
       showToast(`<i class="fas fa-receipt text-amber-400"></i> Pengeluaran kas ${formatRupiah(nominal)} tercatat & diumumkan!`, 'bg-stone-900');
+    }
+
+    // ==================== MOJORASA KREATOR (AFILIASI 3%) ====================
+    let activeKreatorRef = localStorage.getItem('mojorasa_active_kreator') || '';
+
+    function periksaUrlReferral() {
+      const params = new URLSearchParams(window.location.search);
+      const ref = params.get('ref');
+      if (ref) {
+        activeKreatorRef = ref.startsWith('@') ? ref : '@' + ref;
+        localStorage.setItem('mojorasa_active_kreator', activeKreatorRef);
+      }
+      updateBannerKreator();
+    }
+
+    function updateBannerKreator() {
+      const banner = document.getElementById('kreator-ref-banner');
+      if (activeKreatorRef) {
+        banner.classList.remove('hidden');
+        document.getElementById('active-kreator-name').innerText = activeKreatorRef;
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function hapusRefKreator() {
+      activeKreatorRef = '';
+      localStorage.removeItem('mojorasa_active_kreator');
+      updateBannerKreator();
+    }
+
+    function buatLinkKreator(e) {
+      e.preventDefault();
+      let username = document.getElementById('kreator-username-input').value.trim();
+      if (!username.startsWith('@')) username = '@' + username;
+      const cleanHandle = username.replace('@', '');
+      const baseUrl = window.location.origin + window.location.pathname;
+      const refUrl = `${baseUrl}?ref=${encodeURIComponent(cleanHandle)}`;
+
+      activeKreatorRef = username;
+      localStorage.setItem('mojorasa_active_kreator', activeKreatorRef);
+      updateBannerKreator();
+
+      document.getElementById('kreator-generated-url').value = refUrl;
+      document.getElementById('preview-ref-tag').innerText = username;
+      document.getElementById('kreator-link-result').classList.remove('hidden');
+      showToast(`<i class="fab fa-tiktok text-rose-400"></i> Link afiliasi ${username} berhasil dibuat!`, 'bg-rose-800');
+    }
+
+    function salinLinkKreator() {
+      const input = document.getElementById('kreator-generated-url');
+      input.select();
+      navigator.clipboard.writeText(input.value);
+      showToast('<i class="fas fa-copy text-amber-400"></i> Link afiliasi kreator berhasil disalin!');
+    }
+
+    function hitungSimulasiKreator(jumlahOrder) {
+      const orders = parseInt(jumlahOrder);
+      const komisi = Math.round(orders * 30000 * 0.03);
+      document.getElementById('kreator-sim-orders').innerText = `${orders} Transaksi/bln`;
+      document.getElementById('kreator-sim-income').innerText = `${formatRupiah(komisi)} / bln`;
     }
 
     // ==================== FITUR 1: RULE-BASED AI & 3 MISI CULTURE QUEST ====================
@@ -1363,29 +1766,39 @@
       bukaModalCheckout();
     }
 
-    // ==================== FITUR 2 & 4: KATALOG, CUSTOM BUNDLING & DIRECT WA ====================
+    // ==================== FITUR 2 & 4: KATALOG (DENGAN PRIORITY LISTING PRO) ====================
     function renderKatalogUMKM(filter = 'all') {
       const grid = document.getElementById('grid-produk-umkm');
       document.getElementById('count-all').innerText = produkUMKM.length;
-      let list = produkUMKM;
+      let list = [...produkUMKM];
+
+      // Urutkan Priority Listing (Mitra yang berlangganan MOJORASA PRO muncul paling atas)
+      list.sort((a, b) => {
+        const aPro = proStatusMap[a.cp] ? 1 : 0;
+        const bPro = proStatusMap[b.cp] ? 1 : 0;
+        return bPro - aPro;
+      });
 
       if (filter === 'A+') {
-        list = produkUMKM.filter(p => p.ecoRating === 'A+');
+        list = list.filter(p => p.ecoRating === 'A+');
       } else if (filter === 'makanan' || filter === 'jajanan') {
-        list = produkUMKM.filter(p => p.kategori === filter);
+        list = list.filter(p => p.kategori === filter);
       }
 
       grid.innerHTML = list.map(p => {
         const kas2Persen = Math.round(p.harga * 0.02);
         const ecoColor = p.ecoRating === 'A+' ? 'bg-emerald-600' : 'bg-teal-600';
+        const isPro = !!proStatusMap[p.cp];
+        const borderClass = isPro ? 'border-amber-400 ring-2 ring-amber-400/30' : 'border-stone-200/80';
 
         return `
-          <div class="bg-white rounded-3xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
+          <div class="bg-white rounded-3xl overflow-hidden border ${borderClass} shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
             <div>
               <div class="overflow-hidden relative h-48 bg-stone-100">
                 <span class="absolute top-3 left-3 z-10 ${ecoColor} text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow">
                   <i class="fas fa-leaf"></i> Eco-Rating ${p.ecoRating}
                 </span>
+                ${isPro ? `<span class="absolute top-3 right-3 z-10 bg-stone-950 text-amber-400 text-[10px] font-extrabold px-2.5 py-1 rounded-full flex items-center gap-1 shadow"><i class="fas fa-crown"></i> PRO Priority</span>` : ''}
                 <img src="${p.gambar}" alt="${p.nama}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='${p.fallback}'">
               </div>
               <div class="p-5 pb-2">
@@ -1498,10 +1911,17 @@
 
     function pesanLangsungWA(namaProduk, harga, namaUMKM, nomorWA) {
       const kas2Persen = Math.round(harga * 0.02);
+      const komisiKreator = activeKreatorRef ? Math.round(harga * 0.03) : 0;
+
       catatKasKomunitas(`Direct WA: ${namaProduk}`, kas2Persen);
       showToast(`<i class="fas fa-hand-holding-heart text-amber-400"></i> +${formatRupiah(kas2Persen)} masuk ke Kas Komunitas!`, 'bg-emerald-800');
 
-      const pesan = `Halo *${namaUMKM}* 👋\nSaya ingin memesan lewat *MojoRasa*:\n\n• *Produk*: ${namaProduk}\n• *Harga*: ${formatRupiah(harga)}\n• *Kontribusi Kas Komunitas UMKM (2%)*: ${formatRupiah(kas2Persen)}\n\nMohon info ketersediaan & alamat pengambilannya. Terima kasih!`;
+      let pesan = `Halo *${namaUMKM}* 👋\nSaya ingin memesan lewat *MojoRasa*:\n\n• *Produk*: ${namaProduk}\n• *Harga*: ${formatRupiah(harga)}\n• *Kontribusi Kas Komunitas UMKM (2%)*: ${formatRupiah(kas2Persen)}\n`;
+      if (activeKreatorRef) {
+        pesan += `• *Link Kreator Afiliasi*: ${activeKreatorRef} (Komisi 3%: ${formatRupiah(komisiKreator)})\n`;
+      }
+      pesan += `\nMohon info ketersediaan & alamat pengambilannya. Terima kasih!`;
+
       window.open(`https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`, '_blank', 'noopener,noreferrer');
     }
 
@@ -1558,6 +1978,7 @@
         document.getElementById('checkout-kas').innerText = 'Rp0';
         document.getElementById('checkout-total').innerText = 'Rp0';
         document.getElementById('row-diskon-voucher').classList.add('hidden');
+        document.getElementById('row-komisi-kreator').classList.add('hidden');
         return;
       }
 
@@ -1590,6 +2011,18 @@
 
       const totalBayar = Math.max(subtotal - diskonAktif, 0);
       const kas = Math.round(totalBayar * 0.02);
+
+      const rowKreator = document.getElementById('row-komisi-kreator');
+      if (activeKreatorRef) {
+        const komisi = Math.round(totalBayar * 0.03);
+        rowKreator.classList.remove('hidden');
+        rowKreator.classList.add('flex');
+        document.getElementById('checkout-kreator-name').innerText = activeKreatorRef;
+        document.getElementById('checkout-komisi-kreator').innerText = formatRupiah(komisi);
+      } else {
+        rowKreator.classList.add('hidden');
+      }
+
       document.getElementById('checkout-subtotal').innerText = formatRupiah(subtotal);
       document.getElementById('checkout-kas').innerText = formatRupiah(kas);
       document.getElementById('checkout-total').innerText = formatRupiah(totalBayar);
@@ -1626,6 +2059,7 @@
 
       const totalBayar = Math.max(subtotal - diskonAktif, 0);
       const kas = Math.round(totalBayar * 0.02);
+      const komisiKreator = activeKreatorRef ? Math.round(totalBayar * 0.03) : 0;
       const targetWA = keranjang[0].cp || '6285730553648';
 
       catatKasKomunitas(`Checkout WA (${namaPemesan})`, kas);
@@ -1636,6 +2070,9 @@
       }
       pesan += `• *Total Pembayaran*: ${formatRupiah(totalBayar)}\n`;
       pesan += `• *Kontribusi Kas Komunitas (2%)*: ${formatRupiah(kas)}\n`;
+      if (activeKreatorRef) {
+        pesan += `• *Link Kreator Afiliasi*: ${activeKreatorRef} (Komisi 3%: ${formatRupiah(komisiKreator)})\n`;
+      }
       pesan += `• *Alamat Antar*: ${alamatPemesan}\n\nMohon konfirmasinya. Terima kasih!`;
 
       window.open(`https://wa.me/${targetWA}?text=${encodeURIComponent(pesan)}`, '_blank', 'noopener,noreferrer');
@@ -1718,7 +2155,7 @@
           avatar: 'MT',
           color: 'bg-amber-500 text-stone-950',
           time: 'Hari ini 10:00',
-          text: 'Alhamdulillah sejak pakai Direct WA MojoRasa, keuntungan jualan utuh 98% masuk ke warung tanpa potongan aplikasi 20% lagi.'
+          text: 'Alhamdulillah sejak pakai Direct WA MojoRasa & upgrade MOJORASA PRO, keuntungan jualan utuh masuk ke warung tanpa potongan aplikasi 20% lagi.'
         }
       ]
     };
@@ -1800,6 +2237,7 @@
     }
 
     // ==================== INISIALISASI HALAMAN ====================
+    periksaUrlReferral();
     renderMisiQuest();
     renderKatalogUMKM('all');
     initCustomBundling();
