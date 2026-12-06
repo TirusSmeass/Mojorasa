@@ -7,8 +7,6 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
-  
-  <!-- ===== CSS MojoRasa ===== -->
   <link rel="stylesheet" href="style.css">
 
   <style>
@@ -20,151 +18,151 @@
     .font-display {
       font-family: 'Playfair Display', serif;
     }
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.25s ease-out forwards;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-amber-200 selection:text-amber-900">
 
+  <!-- ===== TOAST NOTIFIKASI ===== -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
   <!-- ===== NAVBAR ===== -->
-  <nav class="glass-nav sticky top-0 z-50 bg-white/85 backdrop-blur-xl border-b border-stone-200/70 transition-all">
+  <nav class="glass-nav sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-stone-200/70 transition-all">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
         <!-- Logo -->
         <a href="index.html" class="flex items-center gap-3.5 group">
-          <div class="relative">
-            <img src="mojorasa.png" 
-                 alt="MojoRasa Logo" 
-                 class="w-11 h-11 rounded-2xl object-cover shadow-sm ring-2 ring-amber-500/20 group-hover:scale-105 transition duration-300"
-                 onerror="this.src='https://via.placeholder.com/40x40/f58421/ffffff?text=MR'">
-          </div>
+          <img src="citarasa.jpg" 
+               alt="Logo MojoRasa"
+               class="w-11 h-11 rounded-2xl object-cover shadow-sm ring-2 ring-amber-500/20 group-hover:scale-105 transition duration-300"
+               onerror="this.src='https://via.placeholder.com/40x40/f58421/ffffff?text=MR'">
           <div>
             <span class="text-xl font-extrabold tracking-tight text-stone-900">MOJO<span class="text-amber-600">RASA</span></span>
-            <p class="text-[11px] font-medium tracking-wide text-stone-500 -mt-1">UMKM Mojokerto & kuliner daerah</p>
+            <p class="text-[11px] font-medium tracking-wide text-stone-500 -mt-1">Ekonomi Gotong Royong UMKM</p>
           </div>
         </a>
 
         <!-- Desktop Menu -->
-        <div class="hidden md:flex items-center gap-7">
-          <a href="#beranda" class="nav-link text-sm font-semibold text-stone-600 hover:text-amber-600 transition">Beranda</a>
-          <a href="kuliner.html" class="nav-link text-sm font-semibold text-stone-600 hover:text-amber-600 transition">Kuliner Daerah</a>
-          <a href="#umkm" class="nav-link text-sm font-semibold text-stone-600 hover:text-amber-600 transition">UMKM Mojokerto</a>
-          <a href="sejarah.html" class="nav-link text-sm font-semibold text-stone-600 hover:text-amber-600 transition">AI Sejarah</a>
-          
-          <!-- ===== FITUR DATA METRIC BARU ===== -->
-          <a href="metrik.html" class="nav-link text-sm font-semibold text-stone-600 hover:text-amber-600 transition flex items-center gap-1.5 bg-stone-100/80 px-3 py-1.5 rounded-lg">
-            <i class="fas fa-chart-line text-amber-600 text-xs"></i> Data Metrik
+        <div class="hidden md:flex items-center gap-5">
+          <a href="#beranda" class="text-sm font-semibold text-stone-600 hover:text-amber-600 transition">Beranda</a>
+          <a href="#culture-quest" class="text-sm font-semibold text-stone-600 hover:text-indigo-600 transition">AI & Culture Quest</a>
+          <a href="#umkm" class="text-sm font-semibold text-stone-600 hover:text-emerald-600 transition">Katalog & Bundling</a>
+          <a href="#kas-komunitas" class="text-sm font-semibold text-stone-600 hover:text-amber-600 transition">Kas 2%</a>
+          <a href="#ruang-umkm" class="text-sm font-semibold text-indigo-600 hover:text-indigo-700 transition flex items-center gap-1.5">
+            <i class="fas fa-lock text-xs" id="nav-lock-icon"></i> Ruang UMKM
           </a>
-          
-          <!-- User Dropdown -->
-          <div class="relative group">
-            <button class="flex items-center gap-1.5 text-sm text-stone-600 hover:text-amber-600 font-semibold py-2 transition">
-              <span>Program</span>
-              <i class="fas fa-chevron-down text-[10px] opacity-70 group-hover:rotate-180 transition-transform"></i>
-            </button>
-            <div class="dropdown-menu">
-              <a href="reward.html">🎁 Reward</a>
-              <a href="#afiliasi">🤝 Afiliasi</a>
-              <a href="leaderboard.html">🏆 Leaderboard</a>
-            </div>
-          </div>
 
           <div class="h-5 w-[1px] bg-stone-200"></div>
 
-          <!-- Premium -->
-          <a href="premium.html" class="bg-stone-900 hover:bg-amber-600 text-white px-4 py-2.5 rounded-full text-xs font-bold tracking-wide transition-all duration-300 shadow-sm hover:shadow-amber-500/25 flex items-center gap-1.5">
-            <i class="fas fa-crown text-amber-400"></i> Premium
-          </a>
+          <!-- Tombol Keranjang Pembeli -->
+          <button onclick="bukaModalCheckout()" class="relative bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-full text-xs font-bold tracking-wide transition-all duration-300 shadow-sm flex items-center gap-2">
+            <i class="fab fa-whatsapp text-sm"></i>
+            <span>Keranjang WA</span>
+            <span id="cart-badge" class="bg-amber-400 text-stone-950 font-extrabold px-1.5 py-0.5 rounded-full text-[10px]">0</span>
+          </button>
 
-          <!-- Daftar Dropdown -->
-          <div class="relative group">
-            <button class="flex items-center gap-1.5 bg-amber-50 text-amber-800 border border-amber-200/80 px-4 py-2 rounded-full text-xs font-bold hover:bg-amber-100 transition">
-              <span>Bergabung</span>
-              <i class="fas fa-chevron-down text-[10px]"></i>
+          <!-- Tombol Login / Status Mitra UMKM -->
+          <div id="nav-auth-area">
+            <button onclick="bukaModalLoginUMKM()" class="bg-stone-900 hover:bg-amber-600 text-white px-4 py-2.5 rounded-full text-xs font-bold tracking-wide transition-all duration-300 shadow-sm flex items-center gap-2">
+              <i class="fas fa-store text-amber-400"></i>
+              <span>Login UMKM</span>
             </button>
-            <div class="dropdown-menu">
-              <a href="#">🔑 Masuk</a>
-              <a href="#">📝 Daftar UMKM</a>
-            </div>
           </div>
         </div>
 
         <!-- Mobile menu button -->
-        <button class="md:hidden w-10 h-10 rounded-xl bg-stone-100 hover:bg-amber-50 flex items-center justify-center text-stone-700 hover:text-amber-700 transition" id="menu-toggle">
-          <i class="fas fa-bars text-lg"></i>
-        </button>
+        <div class="flex items-center gap-2 md:hidden">
+          <button onclick="bukaModalCheckout()" class="relative bg-emerald-600 text-white px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+            <i class="fab fa-whatsapp"></i>
+            <span id="cart-badge-mobile">0</span>
+          </button>
+          <button onclick="toggleMobileMenu()" class="w-10 h-10 rounded-xl bg-stone-100 hover:bg-amber-50 flex items-center justify-center text-stone-700 hover:text-amber-700 transition">
+            <i class="fas fa-bars text-lg"></i>
+          </button>
+        </div>
       </div>
     </div>
 
     <!-- Mobile menu -->
     <div class="md:hidden bg-white border-t border-stone-100 hidden px-5 py-5 shadow-xl" id="mobile-menu">
       <div class="flex flex-col space-y-2.5">
-        <a href="#beranda" class="py-2 px-3 rounded-xl text-sm font-medium text-stone-700 hover:bg-amber-50 hover:text-amber-700" onclick="closeMobileMenu()">🏠 Beranda</a>
-        <a href="kuliner.html" class="py-2 px-3 rounded-xl text-sm font-medium text-stone-700 hover:bg-amber-50 hover:text-amber-700" onclick="closeMobileMenu()">🍜 Kuliner Daerah</a>
-        <a href="#umkm" class="py-2 px-3 rounded-xl text-sm font-medium text-stone-700 hover:bg-amber-50 hover:text-amber-700" onclick="closeMobileMenu()">🏪 UMKM Mojokerto</a>
-        <a href="sejarah.html" class="py-2 px-3 rounded-xl text-sm font-semibold text-indigo-600 bg-indigo-50/60" onclick="closeMobileMenu()">🤖 AI Sejarah</a>
-        
-        <!-- ===== FITUR DATA METRIC BARU DI MOBILE ===== -->
-        <a href="metrik.html" class="py-2 px-3 rounded-xl text-sm font-semibold text-amber-700 bg-amber-50/70 flex items-center gap-2" onclick="closeMobileMenu()">
-          <i class="fas fa-chart-line"></i> Data Metrik
-        </a>
-        
-        <div class="border-t border-stone-100 pt-3 mt-1">
-          <p class="text-[11px] font-bold tracking-wider text-stone-400 px-3 mb-1.5">PROGRAM</p>
-          <a href="reward.html" class="block py-2 px-3 rounded-xl text-sm text-stone-700 hover:bg-stone-50">🎁 Reward</a>
-          <a href="#afiliasi" class="block py-2 px-3 rounded-xl text-sm text-stone-700 hover:bg-stone-50">🤝 Afiliasi</a>
-          <a href="leaderboard.html" class="block py-2 px-3 rounded-xl text-sm text-stone-700 hover:bg-stone-50">🏆 Leaderboard</a>
-          <a href="index.html" class="block py-2 px-3 rounded-xl text-sm text-amber-600 font-bold">👑 Premium</a>
-        </div>
-        
-        <div class="border-t border-stone-100 pt-3 grid grid-cols-2 gap-2">
-          <a href="#" class="text-center py-2.5 rounded-xl bg-stone-100 text-xs font-bold text-stone-700">🔑 Masuk</a>
-          <a href="#" class="text-center py-2.5 rounded-xl bg-amber-600 text-xs font-bold text-white">📝 Daftar UMKM</a>
+        <a href="#beranda" class="py-2 px-3 rounded-xl text-sm font-medium text-stone-700 hover:bg-amber-50" onclick="toggleMobileMenu()">🏠 Beranda</a>
+        <a href="#culture-quest" class="py-2 px-3 rounded-xl text-sm font-semibold text-indigo-700 bg-indigo-50/70" onclick="toggleMobileMenu()">🧭 AI Sejarah & Culture Quest</a>
+        <a href="#umkm" class="py-2 px-3 rounded-xl text-sm font-medium text-stone-700 hover:bg-amber-50" onclick="toggleMobileMenu()">🌱 Katalog Eco & Bundling</a>
+        <a href="#kas-komunitas" class="py-2 px-3 rounded-xl text-sm font-semibold text-amber-700 bg-amber-50/70" onclick="toggleMobileMenu()">🤝 Kas Komunitas (2%)</a>
+        <a href="#ruang-umkm" class="py-2 px-3 rounded-xl text-sm font-semibold text-indigo-700 bg-indigo-50/70" onclick="toggleMobileMenu()">🔒 Ruang Khusus UMKM</a>
+        <div id="mobile-auth-area" class="pt-2 border-t border-stone-100">
+          <button onclick="toggleMobileMenu(); bukaModalLoginUMKM();" class="w-full bg-stone-900 text-white py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2">
+            <i class="fas fa-store text-amber-400"></i> Login Mitra UMKM
+          </button>
         </div>
       </div>
     </div>
   </nav>
 
+  <!-- BANNER STATUS AKTIF JIKA LOGIN SEBAGAI UMKM -->
+  <div id="umkm-session-banner" class="hidden bg-gradient-to-r from-amber-600 to-orange-600 text-white px-4 py-2.5 text-xs font-semibold">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="bg-white/20 px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase">Mode Mitra UMKM Aktif</span>
+        <span id="session-umkm-name">Warung Mak Tun (Ketua Paguyuban)</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="#ruang-umkm" class="underline hover:text-amber-100">Buka Dashboard & Server UMKM</a>
+        <button onclick="logoutUMKM()" class="bg-stone-950/30 hover:bg-stone-950/50 px-3 py-1 rounded-lg font-bold transition">
+          Keluar (Logout)
+        </button>
+      </div>
+    </div>
+  </div>
+
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
 
     <!-- ===== HERO SECTION ===== -->
-    <section id="beranda" class="relative rounded-[2.5rem] overflow-hidden mb-24 bg-white border border-stone-200/80 shadow-xl shadow-stone-200/40">
+    <section id="beranda" class="relative rounded-[2.5rem] overflow-hidden mb-20 bg-white border border-stone-200/80 shadow-xl shadow-stone-200/40">
       <div class="absolute -top-24 -left-24 w-96 h-96 bg-amber-200/35 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-24 right-1/3 w-80 h-80 bg-orange-100/45 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-[0.03] pointer-events-none"></div>
+      <div class="absolute -bottom-24 right-1/3 w-80 h-80 bg-emerald-100/45 rounded-full blur-3xl pointer-events-none"></div>
 
       <div class="relative z-10 px-6 py-12 sm:px-12 md:py-20 lg:px-16 flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
         <div class="lg:w-1/2">
-          <span class="inline-flex items-center gap-2 px-4 py-2 bg-amber-50 border border-amber-200/80 text-amber-800 rounded-full text-xs font-bold tracking-wide mb-6">
-            <i class="fas fa-landmark text-amber-600"></i> UMKM MOJOKERTO & KULINER DAERAH
+          <span class="inline-flex items-center gap-2 px-4 py-2 bg-emerald-50 border border-emerald-200/80 text-emerald-800 rounded-full text-xs font-bold tracking-wide mb-6">
+            <i class="fas fa-seedling text-emerald-600"></i> SDG 12 • KOPERASI DIGITAL & EKONOMI GOTONG ROYONG
           </span>
-          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.12] tracking-tight text-stone-900 mb-6">
-            <span class="gradient-text bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 bg-clip-text text-transparent">Majukan UMKM Mojokerto</span><br />
-            <span>& Lestarikan Kuliner Daerah</span>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.12] tracking-tight text-stone-900 mb-6">
+            <span class="bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 bg-clip-text text-transparent">Pesan Langsung UMKM,</span><br />
+            <span>Lestarikan Rasa & Bumi</span>
           </h1>
           <p class="text-base sm:text-lg text-stone-600 leading-relaxed mb-8 max-w-xl">
-            Dari Bumi Majapahit untuk Nusantara. Setiap pembelian di <strong class="text-stone-800">MojoRasa</strong> membantu pelaku UMKM Mojokerto naik kelas sekaligus menjaga keaslian kuliner daerah tetap lestari.
+            Platform kuliner Mojokerto berbasis <strong class="text-stone-800">Direct-WhatsApp</strong> tanpa potongan aplikasi mencekik, dilengkapi <strong class="text-emerald-700">Eco-Rating</strong>, <strong class="text-amber-700">Kas Komunitas 2%</strong>, dan <strong class="text-indigo-700">AI Culture Quest</strong> untuk pembeli, serta <strong class="text-stone-900">Ruang Koperasi Privat</strong> khusus mitra UMKM.
           </p>
           <div class="flex flex-wrap items-center gap-4 mb-10">
-            <a href="kuliner.html" class="bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white px-8 py-4 rounded-full text-sm font-bold transition-all duration-300 shadow-lg shadow-amber-600/25 hover:-translate-y-0.5 flex items-center gap-2.5">
-              <i class="fas fa-compass"></i> Jelajahi Kuliner
+            <a href="#umkm" class="bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white px-8 py-4 rounded-full text-sm font-bold transition-all duration-300 shadow-lg shadow-emerald-600/25 hover:-translate-y-0.5 flex items-center gap-2.5">
+              <i class="fab fa-whatsapp text-base"></i> Pesan Kuliner (Pembeli)
             </a>
-            <a href="#cara-beli" class="bg-stone-50 hover:bg-amber-50 border border-amber-600/40 text-amber-800 px-8 py-4 rounded-full text-sm font-bold transition-all flex items-center gap-2.5">
-              <i class="fas fa-shopping-cart text-amber-600"></i> Cara Beli
-            </a>
+            <button onclick="bukaModalLoginUMKM()" class="bg-stone-900 hover:bg-stone-800 text-white px-7 py-4 rounded-full text-sm font-bold transition-all flex items-center gap-2.5 shadow-md">
+              <i class="fas fa-store text-amber-400"></i> Portal Mitra UMKM
+            </button>
           </div>
 
-          <!-- Highlight Wilayah & Dampak -->
+          <!-- Highlight 4 Pilar Angka -->
           <div class="pt-6 border-t border-stone-100 grid grid-cols-3 gap-4 max-w-md">
             <div>
-              <p class="text-lg font-extrabold text-stone-900">18 Kec.</p>
-              <p class="text-xs text-stone-500 font-medium">Jangkauan Mojokerto</p>
+              <p class="text-lg font-extrabold text-emerald-600">0% Biaya App</p>
+              <p class="text-xs text-stone-500 font-medium">Order Langsung via WA</p>
             </div>
             <div>
-              <p class="text-lg font-extrabold text-amber-600">UMKM</p>
-              <p class="text-xs text-stone-500 font-medium">Produk Asli Lokal</p>
+              <p class="text-lg font-extrabold text-amber-600">2% Kas</p>
+              <p class="text-xs text-stone-500 font-medium">Dana Gotong Royong</p>
             </div>
             <div>
-              <p class="text-lg font-extrabold text-emerald-600">Lestari</p>
-              <p class="text-xs text-stone-500 font-medium">Warisan Kuliner Daerah</p>
+              <p class="text-lg font-extrabold text-teal-600">SDG 12</p>
+              <p class="text-xs text-stone-500 font-medium">Eco-Rating & Bundling</p>
             </div>
           </div>
         </div>
@@ -172,47 +170,47 @@
         <div class="lg:w-1/2 w-full">
           <div class="grid grid-cols-2 gap-4 sm:gap-5">
             <div class="space-y-4 sm:space-y-5">
-              <div class="relative group overflow-hidden rounded-3xl shadow-md card-modern">
-                <img src="onde onde mojokerto.jpg" 
-                     alt="Onde Onde Mojokerto" 
-                     class="h-48 sm:h-56 w-full object-cover group-hover:scale-105 transition duration-500"
-                     onerror="this.src='https://via.placeholder.com/400x400/f58421/ffffff?text=Rendang'">
-                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-4">
-                  <span class="text-white font-bold text-sm block">Onde onde Mojokerto</span>
-                  <span class="text-amber-300 text-[11px] font-medium">Kuliner Daerah Nusantara</span>
+              <div class="relative group overflow-hidden rounded-3xl shadow-md">
+                <span class="absolute top-3 left-3 z-10 bg-emerald-600/90 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
+                  <i class="fas fa-leaf"></i> Eco-Pack A+
+                </span>
+                <img src="onde onde mojokerto.jpg" alt="Onde Onde Mojokerto" class="h-48 sm:h-56 w-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://via.placeholder.com/400x400/f58421/ffffff?text=Onde-Onde'">
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent p-4">
+                  <span class="text-white font-bold text-sm block">Onde-onde Mojokerto</span>
+                  <span class="text-amber-300 text-[11px] font-medium">Kemasan Besek & Daun</span>
                 </div>
               </div>
-              <div class="relative group overflow-hidden rounded-3xl shadow-md card-modern">
-                <img src="sate.jpg" 
-                     alt="Sate Madura" 
-                     class="h-44 sm:h-48 w-full object-cover group-hover:scale-105 transition duration-500"
-                     onerror="this.src='https://via.placeholder.com/400x400/f58421/ffffff?text=Sate'">
-                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-4">
-                  <span class="text-white font-bold text-sm block">Sate Madura</span>
-                  <span class="text-amber-300 text-[11px] font-medium">Kuliner Jawa Timur</span>
+              <div class="relative group overflow-hidden rounded-3xl shadow-md">
+                <span class="absolute top-3 left-3 z-10 bg-indigo-600/90 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
+                  <i class="fas fa-scroll"></i> Quest Era Majapahit
+                </span>
+                <img src="Sambelwader.jpg" alt="SambelWader Mojokerto" class="h-44 sm:h-48 w-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://via.placeholder.com/400x400/f58421/ffffff?text=Sambel+Wader'">
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent p-4">
+                  <span class="text-white font-bold text-sm block">Sambel Wader Trowulan</span>
+                  <span class="text-amber-300 text-[11px] font-medium">Warisan Kuliner Kolam Segaran</span>
                 </div>
               </div>
             </div>
 
             <div class="space-y-4 sm:space-y-5 pt-6 sm:pt-10">
-              <div class="relative group overflow-hidden rounded-3xl shadow-md card-modern">
-                <img src="Sambelwader.jpg" 
-                     alt="SambelWader Mojokerto" 
-                     class="h-44 sm:h-48 w-full object-cover group-hover:scale-105 transition duration-500"
-                     onerror="this.src='https://via.placeholder.com/400x400/f58421/ffffff?text=Gudeg'">
-                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-4">
-                  <span class="text-white font-bold text-sm block">SambelWader Mojokerto</span>
-                  <span class="text-amber-300 text-[11px] font-medium">Kuliner Daerah Nusantara</span>
+              <div class="relative group overflow-hidden rounded-3xl shadow-md">
+                <span class="absolute top-3 left-3 z-10 bg-amber-600/90 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
+                  <i class="fas fa-boxes"></i> Paket Bundling
+                </span>
+                <img src="satekeong.jpg" alt="Sate Keong Mojokerto" class="h-44 sm:h-48 w-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://via.placeholder.com/400x400/f58421/ffffff?text=Sate+Keong'">
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent p-4">
+                  <span class="text-white font-bold text-sm block">Sate Keong + Onde-onde</span>
+                  <span class="text-amber-300 text-[11px] font-medium">Kolaborasi 2 UMKM Lokal</span>
                 </div>
               </div>
-              <div class="relative group overflow-hidden rounded-3xl shadow-md card-modern">
-                <img src="satekeong.png" 
-                     alt="Sate Keong Mojokerto" 
-                     class="h-48 sm:h-56 w-full object-cover group-hover:scale-105 transition duration-500"
-                     onerror="this.src='https://via.placeholder.com/400x400/f58421/ffffff?text=Sate+Keong'">
-                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-4">
-                  <span class="text-white font-bold text-sm block">Sate Keong Mojokerto</span>
-                  <span class="text-amber-300 text-[11px] font-medium">Kuliner Daerah Nusantara</span>
+              <div class="relative group overflow-hidden rounded-3xl shadow-md">
+                <span class="absolute top-3 left-3 z-10 bg-emerald-600/90 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
+                  <i class="fab fa-whatsapp"></i> Direct WA
+                </span>
+                <img src="gado.jpg" alt="Gado-Gado Mak Tun" class="h-48 sm:h-56 w-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://via.placeholder.com/400x400/f58421/ffffff?text=Gado-Gado'">
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent p-4">
+                  <span class="text-white font-bold text-sm block">Gado-Gado Mak Tun</span>
+                  <span class="text-amber-300 text-[11px] font-medium">100% Transaksi ke Penjual</span>
                 </div>
               </div>
             </div>
@@ -222,512 +220,1592 @@
     </section>
 
     <!-- ============================================================ -->
-    <!-- ===== 🔥 API PREDIKSI MINAT (RANDOM FOREST) ===== -->
+    <!-- ===== 1. AI SEJARAH KULINER & CULTURE QUEST (FITUR PEMBELI) == -->
     <!-- ============================================================ -->
-    <section class="mb-24 scroll-mt-24 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-[2.5rem] p-6 sm:p-10 md:p-14 text-white relative overflow-hidden shadow-2xl">
+    <section id="culture-quest" class="mb-24 scroll-mt-24 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-[2.5rem] p-6 sm:p-10 md:p-14 text-white relative overflow-hidden shadow-2xl">
       <div class="absolute top-0 right-0 w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute bottom-0 left-0 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 left-0 w-80 h-80 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
 
-      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-5">
-          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 rounded-full text-xs font-bold tracking-wider mb-4">
-            <i class="fas fa-brain"></i> AI PREDIKSI UMKM
-          </span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold leading-tight mb-4">
-            Cek <span class="text-amber-400">Minat Kuliner Lokal</span> Kamu!
-          </h2>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
-            Berdasarkan data riset survei 102 responden, AI MojoRasa akan memprediksi tingkat minatmu dalam mendukung dan mengonsumsi produk kuliner UMKM Mojokerto & daerah.
-          </p>
-          <div class="bg-white/5 border border-white/10 rounded-2xl p-4 flex items-start gap-3">
-            <i class="fas fa-chart-pie text-amber-400 mt-1"></i>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Hasil prediksi membantu pemetaan potensi pasar bagi pelaku UMKM kuliner di Mojokerto agar promosi lebih tepat sasaran.
+      <div class="relative z-10">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 rounded-full text-xs font-bold tracking-wider mb-3">
+              <i class="fas fa-dragon"></i> FITUR PEMBELI • RULE-BASED AI SEJARAH & CULTURE QUEST
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold leading-tight">
+              AI Sejarah Kuliner & <span class="text-amber-400">Culture Quest</span>
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">
+              Tanyakan sejarah kuliner Mojokerto ke Rule-Based AI, selesaikan <strong class="text-white">3 Misi Tantangan</strong> untuk membuka seluruh Badge dan klaim <strong class="text-amber-300">Voucher Diskon Rp5.000</strong>!
             </p>
           </div>
-        </div>
 
-        <div class="lg:col-span-7 bg-white text-stone-800 rounded-3xl p-6 sm:p-8 shadow-xl">
-          <!-- Input Form -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Usia</label>
-              <select id="input-usia" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm font-medium text-stone-800 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition">
-                <option value="0">&lt; 18 tahun</option>
-                <option value="1" selected>18–22 tahun</option>
-                <option value="2">23–27 tahun</option>
-                <option value="3">27+ tahun</option>
-              </select>
+          <!-- Status Badge Player -->
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-5 py-3.5 flex items-center gap-4 shrink-0">
+            <div class="w-11 h-11 rounded-xl bg-amber-400 text-stone-950 flex items-center justify-center text-xl font-extrabold shadow">
+              <i class="fas fa-medal"></i>
             </div>
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Status</label>
-              <select id="input-status" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm font-medium text-stone-800 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition">
-                <option value="0">Pelajar</option>
-                <option value="1" selected>Mahasiswa</option>
-                <option value="2">Pekerja</option>
-                <option value="3">Wirausaha/UMKM</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Frekuensi Konsumsi Kuliner</label>
-              <select id="input-frekuensi" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm font-medium text-stone-800 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition">
-                <option value="0">Tidak pernah</option>
-                <option value="1">Kadang-kadang</option>
-                <option value="2" selected>Sering</option>
-                <option value="3">Sangat sering</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Sumber Informasi</label>
-              <select id="input-sumber" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm font-medium text-stone-800 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition">
-                <option value="0">Media sosial</option>
-                <option value="1" selected>Aplikasi makanan</option>
-                <option value="2">Teman/rekomendasi</option>
-                <option value="3">Internet/website</option>
-              </select>
-            </div>
-            <div class="sm:col-span-2">
-              <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Penilaian Promosi Kuliner Lokal</label>
-              <select id="input-promosi" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm font-medium text-stone-800 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition">
-                <option value="2">Sangat menarik</option>
-                <option value="1" selected>Cukup menarik</option>
-                <option value="0">Kurang menarik</option>
-              </select>
+              <p class="text-[11px] uppercase tracking-wider text-indigo-200 font-bold">Status Penjelajah</p>
+              <p id="quest-badge-title" class="text-sm font-extrabold text-white">Pemula Majapahit (0/3 Misi)</p>
             </div>
           </div>
+        </div>
 
-          <!-- Tombol Prediksi -->
-          <button id="btn-prediksi" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white px-8 py-4 rounded-xl font-bold hover:shadow-xl transition shadow-lg flex items-center justify-center gap-2.5 text-base">
-            <i class="fas fa-robot"></i> Prediksi Minat Kuliner Saya!
-          </button>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Kiri: Rule-Based AI Sejarah Kuliner -->
+          <div class="lg:col-span-6 bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold text-lg flex items-center gap-2">
+                  <i class="fas fa-robot text-amber-400"></i> Pustakawan AI Sejarah Kuliner
+                </h3>
+                <span class="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2.5 py-1 rounded-full font-bold">Rule-Based AI</span>
+              </div>
 
-          <!-- Tempat Hasil Prediksi -->
-          <div id="hasil-prediksi" class="mt-6"></div>
+              <!-- Quick Topic Chips -->
+              <div class="flex flex-wrap gap-2 mb-4">
+                <button type="button" onclick="tanyaAISejarah('onde')" class="bg-amber-500/20 hover:bg-amber-500 text-amber-200 hover:text-stone-950 border border-amber-400/40 px-3 py-1.5 rounded-xl text-xs font-bold transition">
+                  🟡 Onde-onde
+                </button>
+                <button type="button" onclick="tanyaAISejarah('wader')" class="bg-amber-500/20 hover:bg-amber-500 text-amber-200 hover:text-stone-950 border border-amber-400/40 px-3 py-1.5 rounded-xl text-xs font-bold transition">
+                  🐟 Sambel Wader
+                </button>
+                <button type="button" onclick="tanyaAISejarah('keong')" class="bg-amber-500/20 hover:bg-amber-500 text-amber-200 hover:text-stone-950 border border-amber-400/40 px-3 py-1.5 rounded-xl text-xs font-bold transition">
+                  🍢 Sate Keong
+                </button>
+                <button type="button" onclick="tanyaAISejarah('majapahit')" class="bg-indigo-500/20 hover:bg-indigo-500 text-indigo-200 hover:text-white border border-indigo-400/40 px-3 py-1.5 rounded-xl text-xs font-bold transition">
+                  🏛️ Gastronomi Majapahit
+                </button>
+              </div>
+
+              <!-- Output Cerita AI -->
+              <div id="ai-sejarah-box" class="bg-slate-950/70 border border-white/10 rounded-2xl p-5 min-h-[175px] max-h-[220px] overflow-y-auto mb-4">
+                <p class="text-xs font-bold text-amber-400 mb-1.5"><i class="fas fa-sparkles mr-1"></i> Arsip Gastronomi Nusantara:</p>
+                <p id="ai-sejarah-text" class="text-sm text-slate-200 leading-relaxed">
+                  Halo Gen Z! Ketik nama makanan atau topik sejarah di bawah (misal: <em>"onde-onde"</em>, <em>"wader"</em>, <em>"keong"</em>, atau <em>"majapahit"</em>) untuk membuka petunjuk menjawab <strong>Culture Quest</strong>!
+                </p>
+              </div>
+            </div>
+
+            <!-- Input Tanya Bebas ke Rule-Based AI -->
+            <form onsubmit="prosesTanyaBebasAI(event)" class="flex gap-2">
+              <input type="text" id="input-tanya-ai" placeholder="Tanya sejarah kuliner (cth: asal usul onde-onde)..." class="flex-1 bg-white/10 border border-white/20 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+              <button type="submit" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5 transition shrink-0">
+                <i class="fas fa-paper-plane"></i> Tanya AI
+              </button>
+            </form>
+          </div>
+
+          <!-- Kanan: 3 Misi Culture Quest & Klaim Voucher -->
+          <div class="lg:col-span-6 bg-white text-stone-800 rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4 pb-3 border-b border-stone-100">
+                <div>
+                  <span id="quest-step-label" class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Misi 1 dari 3</span>
+                  <h3 class="font-bold text-lg text-stone-900">Tantangan Jejak Rasa</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div class="bg-amber-100 text-amber-800 px-3 py-1.5 rounded-full text-xs font-extrabold">
+                    <i class="fas fa-star text-amber-500 mr-1"></i> <span id="quest-points">0</span> XP
+                  </div>
+                  <button type="button" onclick="resetQuest()" title="Ulangi Misi" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center text-xs transition">
+                    <i class="fas fa-redo-alt"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Area Pertanyaan Dinamis -->
+              <div id="quest-container">
+                <p id="quest-question" class="font-bold text-base text-stone-900 mb-4 leading-snug"></p>
+                <div id="quest-options" class="space-y-2.5 mb-4"></div>
+                <div id="quest-feedback" class="text-xs font-semibold min-h-[24px]"></div>
+              </div>
+
+              <!-- Box Voucher Reward -->
+              <div id="quest-reward-box" class="hidden bg-gradient-to-r from-amber-50 to-emerald-50 border border-amber-300 rounded-2xl p-4 mt-2">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">Reward Terbuka!</span>
+                    <h4 class="font-bold text-sm text-stone-900 mt-1">Voucher Diskon Rp5.000 (Didanai Kas Komunitas)</h4>
+                    <p class="text-xs text-stone-600 mt-0.5">Kode: <strong class="font-mono bg-white px-2 py-0.5 rounded border border-amber-200 text-amber-800">MAJAPAHIT5K</strong></p>
+                  </div>
+                  <button type="button" onclick="klaimVoucherQuest()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shrink-0 shadow transition">
+                    Pakai di Order WA
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Daftar 3 Badge -->
+            <div class="mt-5 pt-4 border-t border-stone-100">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400 mb-2.5">Koleksi Badge Gen Z</p>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div id="badge-1" class="p-2.5 rounded-xl bg-stone-100 text-stone-400 border border-stone-200/70 transition">
+                  <i class="fas fa-scroll text-base mb-1 block"></i>
+                  <span class="text-[10px] font-bold block">Sejarawan Muda</span>
+                </div>
+                <div id="badge-2" class="p-2.5 rounded-xl bg-stone-100 text-stone-400 border border-stone-200/70 transition">
+                  <i class="fas fa-utensils text-base mb-1 block"></i>
+                  <span class="text-[10px] font-bold block">Pemburu Rasa</span>
+                </div>
+                <div id="badge-3" class="p-2.5 rounded-xl bg-stone-100 text-stone-400 border border-stone-200/70 transition">
+                  <i class="fas fa-crown text-base mb-1 block"></i>
+                  <span class="text-[10px] font-bold block">Duta Majapahit</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== NUSAQUIZ - GAMIFIED CULINARY QUIZ ===== -->
-    <section class="mb-24 scroll-mt-24" id="nusaquiz">
-      <div class="text-center mb-10">
-        <span class="inline-flex items-center gap-1.5 px-4 py-1.5 bg-quiz-100 text-quiz-700 rounded-full text-xs font-bold tracking-wider mb-3">
-          <i class="fas fa-gamepad"></i> GAMIFIED QUIZ
-        </span>
-        <h2 class="font-display text-3xl md:text-4xl font-extrabold text-stone-900">
-          <span class="gradient-text">NusaQuiz</span> — Uji Wawasan Kuliner Mojokerto & Daerah!
-        </h2>
-        <p class="text-stone-600 max-w-2xl mx-auto mt-3 text-sm sm:text-base">
-          Jawab pertanyaan seputar kuliner khas Mojokerto & Nusantara, kumpulkan poin, dan tukarkan dengan voucher produk UMKM lokal!
-        </p>
+    <!-- ============================================================ -->
+    <!-- ===== 2 & 4. KATALOG UMKM DIRECT WA + ECO-RATING (PEMBELI) === -->
+    <!-- ============================================================ -->
+    <section class="mb-24 scroll-mt-24" id="umkm">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-4 py-1.5 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold tracking-wider mb-3">
+            <i class="fab fa-whatsapp"></i> FITUR PEMBELI • DIRECT WA, ECO-RATING & BUNDLING
+          </span>
+          <h2 class="font-display text-3xl md:text-4xl font-extrabold text-stone-900">
+            Katalog UMKM <span class="text-emerald-600">Ramah Lingkungan</span>
+          </h2>
+        </div>
+
+        <!-- Filter Interaktif -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="filterKatalog('all', this)" class="katalog-filter-btn bg-stone-900 text-white px-4 py-2 rounded-full text-xs font-bold transition">
+            Semua (<span id="count-all">6</span>)
+          </button>
+          <button type="button" onclick="filterKatalog('A+', this)" class="katalog-filter-btn bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-4 py-2 rounded-full text-xs font-bold transition">
+            🌱 Eco-Rating A+ Only
+          </button>
+          <button type="button" onclick="filterKatalog('makanan', this)" class="katalog-filter-btn bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-4 py-2 rounded-full text-xs font-bold transition">
+            🍽️ Makanan Berat
+          </button>
+          <button type="button" onclick="filterKatalog('jajanan', this)" class="katalog-filter-btn bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-4 py-2 rounded-full text-xs font-bold transition">
+            🍡 Jajanan & Minuman
+          </button>
+        </div>
       </div>
 
-      <!-- Quiz Container -->
-      <div class="quiz-card max-w-4xl mx-auto p-6 sm:p-10 bg-white rounded-[2rem] shadow-xl shadow-stone-200/50 border border-stone-200/80">
-        <!-- Header Quiz -->
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-2xl bg-quiz-500 flex items-center justify-center text-white shadow-md">
-              <i class="fas fa-question text-xl"></i>
-            </div>
+      <!-- Grid Produk Dinamis -->
+      <div id="grid-produk-umkm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-14"></div>
+
+      <!-- ===== CUSTOM BUNDLING BUILDER & PAKET KOLABORASI ===== -->
+      <div id="bundling-eco" class="bg-gradient-to-r from-teal-900 via-emerald-900 to-stone-900 rounded-[2.5rem] p-8 sm:p-10 text-white shadow-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Kiri: Paket Siap Pilih -->
+          <div class="lg:col-span-7 space-y-5">
             <div>
-              <h3 class="font-bold text-lg text-stone-900">Kuis Kuliner Daerah & Majapahit</h3>
-              <p class="text-xs font-semibold text-stone-500">Soal <span id="current-question">1</span>/<span id="total-questions">10</span></p>
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-teal-500/20 border border-teal-400/30 text-teal-300 rounded-full text-xs font-bold tracking-wider mb-3">
+                <i class="fas fa-hands-helping"></i> KOLABORASI LINTAS-UMKM • ZERO PLASTIC PACKAGING
+              </span>
+              <h3 class="font-display text-2xl sm:text-3xl font-extrabold">
+                Paket Bundling <span class="text-amber-400">Gotong Royong UMKM</span>
+              </h3>
+              <p class="text-emerald-100/85 text-sm mt-1.5">
+                Gabungkan produk dari 2 UMKM berbeda dalam satu kemasan ramah lingkungan (<strong>Eco-Rating A+</strong>). UMKM saling melengkapi, bukan saling menjatuhkan!
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Bundling 1 -->
+              <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Eco-Rating A+</span>
+                    <span class="bg-amber-400 text-stone-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full">Hemat Rp2.000</span>
+                  </div>
+                  <h4 class="font-bold text-base text-white">Paket Siang Kedungwaru</h4>
+                  <p class="text-xs text-emerald-100/80 mt-1">Gado-Gado Mak Tun + Es Dawet Warung Yacin</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
+                  <div>
+                    <span class="text-lg font-extrabold text-amber-400">Rp18.000</span>
+                    <span class="text-[11px] line-through text-stone-400 ml-1">Rp20K</span>
+                  </div>
+                  <button onclick="tambahKeranjang('Bundling: Gado-Gado Mak Tun + Es Dawet Yacin', 18000, 'Kolaborasi Mak Tun & Yacin', '6285655882725')" class="bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-extrabold px-3.5 py-2 rounded-xl text-xs transition">
+                    + Ambil Paket
+                  </button>
+                </div>
+              </div>
+
+              <!-- Bundling 2 -->
+              <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Eco-Rating A+</span>
+                    <span class="bg-amber-400 text-stone-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full">Hemat Rp3.000</span>
+                  </div>
+                  <h4 class="font-bold text-base text-white">Paket Jajan Mojosari</h4>
+                  <p class="text-xs text-emerald-100/80 mt-1">Onde-Onde Bu Cmutt + Bakso Warung Camelia</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
+                  <div>
+                    <span class="text-lg font-extrabold text-amber-400">Rp32.000</span>
+                    <span class="text-[11px] line-through text-stone-400 ml-1">Rp35K</span>
+                  </div>
+                  <button onclick="tambahKeranjang('Bundling: Onde-Onde Bu Cmutt + Bakso Camelia', 32000, 'Kolaborasi Bu Cmutt & Camelia', '6285730553648')" class="bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-extrabold px-3.5 py-2 rounded-xl text-xs transition">
+                    + Ambil Paket
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="flex items-center gap-3">
-            <div class="badge-points flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold">
-              <i class="fas fa-star"></i>
-              <span id="quiz-points">0</span> Poin
+
+          <!-- Kanan: Custom Bundling Builder Interaktif -->
+          <div class="lg:col-span-5 bg-white text-stone-800 rounded-3xl p-6 shadow-xl">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full">Fitur Pembeli</span>
+            <h4 class="font-bold text-lg text-stone-900 mt-1.5 mb-1">Racik Bundling UMKM Sendiri</h4>
+            <p class="text-xs text-stone-500 mb-4">Gabungkan 2 produk UMKM pilihanmu dan dapatkan potongan otomatis <strong>Rp3.000</strong> + kemasan besek terpadu!</p>
+
+            <div class="space-y-3 mb-4">
+              <div>
+                <label class="block text-[11px] font-bold uppercase text-stone-500 mb-1">Produk UMKM Pertama</label>
+                <select id="custom-bundle-1" onchange="hitungCustomBundling()" class="w-full border border-stone-200 bg-stone-50 rounded-xl px-3 py-2.5 text-xs font-semibold text-stone-800"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase text-stone-500 mb-1">Produk UMKM Kedua</label>
+                <select id="custom-bundle-2" onchange="hitungCustomBundling()" class="w-full border border-stone-200 bg-stone-50 rounded-xl px-3 py-2.5 text-xs font-semibold text-stone-800"></select>
+              </div>
             </div>
-            <div class="badge-points bg-amber-500 flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold">
-              <i class="fas fa-fire"></i>
-              <span id="quiz-streak">0</span> Streak
+
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 mb-4 flex items-center justify-between">
+              <div>
+                <span class="text-[11px] text-emerald-800 font-semibold block">Harga Paket Bundling:</span>
+                <span id="custom-bundle-price" class="text-xl font-extrabold text-emerald-700">Rp27.000</span>
+                <span id="custom-bundle-normal" class="text-xs line-through text-stone-400 ml-1">Rp30.000</span>
+              </div>
+              <button type="button" onclick="tambahCustomBundling()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition shadow">
+                + Masukkan Keranjang
+              </button>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Timer Bar -->
-        <div class="timer-bar mb-8 rounded-full overflow-hidden">
-          <div class="timer-progress" id="quiz-timer" style="width: 100%;"></div>
-        </div>
+    <!-- ============================================================ -->
+    <!-- ===== 3. TRANSPARANSI KAS KOMUNITAS 2% (PUBLIK) ===== -->
+    <!-- ============================================================ -->
+    <section id="kas-komunitas" class="mb-24 scroll-mt-24">
+      <div class="bg-amber-50/90 border border-amber-200/90 rounded-[2.5rem] p-8 sm:p-12 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-6">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 bg-white border border-amber-200 text-amber-800 rounded-full text-xs font-bold tracking-wider mb-4">
+              <i class="fas fa-hand-holding-usd text-amber-600"></i> TRANSPARANSI KOPERASI • BAGI HASIL 98% UMKM : 2% KAS
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-stone-900 mb-4 leading-tight">
+              Kas Komunitas: <span class="text-amber-600">Dana Gotong Royong</span>
+            </h2>
+            <p class="text-stone-600 text-sm sm:text-base leading-relaxed mb-6">
+              Setiap pembelian yang kamu lakukan menyisihkan <strong>2% untuk Kas Komunitas</strong>. Dana ini dikelola secara eksklusif oleh paguyuban UMKM terverifikasi di dalam <strong>Ruang Khusus UMKM</strong> di bawah untuk subsidi kemasan besek ramah lingkungan dan voucher diskon.
+            </p>
 
-        <!-- Question -->
-        <div class="mb-8">
-          <h4 class="text-xl sm:text-2xl font-bold text-stone-900 leading-snug mb-6" id="question-text">Loading pertanyaan...</h4>
-          
-          <!-- Options -->
-          <div class="space-y-3" id="quiz-options">
-            <!-- Options akan diisi JavaScript -->
+            <!-- Simulasi Interaktif Kontribusi Transaksi -->
+            <div class="bg-white rounded-2xl p-5 border border-amber-200/80 shadow-xs">
+              <p class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-2">
+                <i class="fas fa-calculator mr-1"></i> Simulasi Dampak Transaksi
+              </p>
+              <p class="text-xs text-stone-500 mb-3">Geser nilai transaksi untuk melihat pembagian hasil antara Pelaku UMKM (98%) dan Kas Komunitas (2%):</p>
+              <input type="range" id="simulasi-slider" min="10000" max="500000" step="5000" value="50000" oninput="updateSimulasiKas(this.value)" class="w-full accent-amber-600 cursor-pointer mb-3">
+              <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                <div class="bg-stone-50 p-2.5 rounded-xl">
+                  <span class="text-stone-400 block text-[10px]">Nilai Order</span>
+                  <strong id="sim-total" class="text-stone-900">Rp50.000</strong>
+                </div>
+                <div class="bg-emerald-50 p-2.5 rounded-xl">
+                  <span class="text-emerald-700 block text-[10px]">Hak UMKM (98%)</span>
+                  <strong id="sim-umkm" class="text-emerald-700">Rp49.000</strong>
+                </div>
+                <div class="bg-amber-100 p-2.5 rounded-xl">
+                  <span class="text-amber-800 block text-[10px]">Kas Komunitas (2%)</span>
+                  <strong id="sim-kas" class="text-amber-800">Rp1.000</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Buku Kas Terbuka & Log Real-Time -->
+          <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-amber-200/70 shadow-lg">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-stone-100">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-stone-400">Buku Kas Terbuka (Real-Time)</p>
+                <h3 class="font-bold text-lg text-stone-900">Saldo Kas Gotong Royong</h3>
+              </div>
+              <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> Live Update
+              </span>
+            </div>
+
+            <div class="bg-gradient-to-r from-amber-500 to-orange-500 rounded-2xl p-5 text-white mb-5">
+              <p class="text-xs font-medium text-amber-100">Total Saldo Kas Komunitas Saat Ini</p>
+              <p id="saldo-kas-komunitas" class="text-3xl font-extrabold mt-1">Rp2.450.000</p>
+              <p class="text-[11px] text-amber-100 mt-1.5">
+                Otomatis bertambah +2% setiap kali pembeli memesan via WhatsApp!
+              </p>
+            </div>
+
+            <!-- Log Transaksi Kas Terbaru -->
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400 mb-2">Mutasi Kas Komunitas Terbaru</p>
+              <div id="log-kas-list" class="space-y-2 max-h-40 overflow-y-auto text-xs"></div>
+            </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Feedback & Next Button -->
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-stone-100">
-          <div id="quiz-feedback" class="text-sm font-semibold"></div>
-          <div class="flex gap-3 w-full sm:w-auto justify-end">
-            <button id="quiz-next" class="bg-quiz-600 hover:bg-quiz-700 text-white px-7 py-3 rounded-full text-sm font-bold transition disabled:opacity-50 disabled:cursor-not-allowed shadow-md flex items-center justify-center w-full sm:w-auto">
-              Soal Selanjutnya <i class="fas fa-arrow-right ml-2"></i>
-            </button>
-            <button id="quiz-restart" title="Ulangi Kuis" class="border-2 border-quiz-600 text-quiz-700 px-5 py-3 rounded-full font-semibold hover:bg-quiz-50 transition">
-              <i class="fas fa-redo-alt"></i>
-            </button>
-          </div>
+    <!-- ============================================================ -->
+    <!-- ===== 5. PORTAL & SERVER KOMUNITAS KHUSUS MITRA UMKM ======= -->
+    <!-- ============================================================ -->
+    <section id="ruang-umkm" class="mb-16 scroll-mt-24">
+      <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-stone-900 text-amber-400 rounded-full text-xs font-bold tracking-wider mb-2">
+            <i class="fas fa-shield-alt"></i> AREA KHUSUS MITRA UMKM TERVERIFIKASI
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-stone-900">
+            Dashboard & Server Komunitas <span class="text-amber-600">UMKM Mojokerto</span>
+          </h2>
+          <p class="text-stone-600 text-sm mt-1">
+            Hanya dapat diakses oleh pelaku UMKM mitra melalui akun terverifikasi untuk mengelola katalog warung, kas koperasi 2%, dan koordinasi bundling internal.
+          </p>
         </div>
+      </div>
 
-        <!-- Hasil Akhir (hidden by default) -->
-        <div id="quiz-result" class="hidden mt-8 p-8 bg-gradient-to-r from-quiz-100 to-quiz-50 rounded-3xl text-center">
-          <div class="text-5xl mb-4">🏆</div>
-          <h4 class="font-display text-2xl font-bold mb-2">Quiz Selesai!</h4>
-          <p class="text-lg mb-4">Kamu mendapatkan <span id="final-points" class="font-bold text-quiz-700">0</span> poin!</p>
-          <p class="text-sm text-neutral-600 mb-6">Jawaban benar: <span id="correct-count">0</span>/<span id="total-count">10</span></p>
-          <div class="flex flex-wrap gap-3 justify-center">
-            <button id="quiz-play-again" class="bg-quiz-600 hover:bg-quiz-700 text-white px-8 py-3 rounded-full font-semibold transition">
-              Main Lagi <i class="fas fa-play ml-2"></i>
+      <!-- STATE A: BELUM LOGIN (TERKUNCI UNTUK PEMBELI) -->
+      <div id="umkm-locked-view" class="bg-gradient-to-br from-stone-900 via-stone-800 to-slate-900 rounded-[2.5rem] p-8 sm:p-14 text-white text-center relative overflow-hidden shadow-2xl border border-stone-700">
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#f59e0b 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+        <div class="relative z-10 max-w-xl mx-auto">
+          <div class="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-400 flex items-center justify-center text-2xl mx-auto mb-5 shadow-lg">
+            <i class="fas fa-lock"></i>
+          </div>
+          <span class="inline-block bg-white/10 text-amber-300 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+            Akses Terbatas • Khusus Anggota Koperasi UMKM
+          </span>
+          <h3 class="font-display text-2xl sm:text-3xl font-extrabold mb-3">
+            Ruang Internal Mitra UMKM MojoRasa
+          </h3>
+          <p class="text-stone-300 text-sm leading-relaxed mb-7">
+            Anda saat ini menjelajah sebagai <strong>Pembeli</strong>. Untuk masuk ke <strong>Server Komunitas (Channel Koperasi, Laporan Kas 2%, Kolaborasi Bundling)</strong> dan <strong>Kelola Menu Warung</strong>, silakan masuk menggunakan akun Mitra UMKM Mojokerto.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button onclick="bukaModalLoginUMKM()" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold px-7 py-3.5 rounded-full text-sm flex items-center gap-2 shadow-lg transition">
+              <i class="fas fa-sign-in-alt"></i> Login Mitra UMKM Sekarang
             </button>
-            <a href="reward.html" class="border-2 border-quiz-600 text-quiz-700 px-8 py-3 rounded-full font-semibold hover:bg-quiz-50 transition">
-              Tukar Poin
+            <a href="https://wa.me/6285655882725?text=Halo%20Pengurus%20Paguyuban%20MojoRasa,%20saya%20pelaku%20UMKM%20Mojokerto%20ingin%20mendaftarkan%20akun%20mitra." target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-6 py-3.5 rounded-full text-xs sm:text-sm transition">
+              Daftar Jadi Mitra UMKM Baru
             </a>
           </div>
         </div>
       </div>
 
-      <!-- Leaderboard Mini -->
-      <div class="max-w-4xl mx-auto mt-5 flex justify-end">
-        <a href="leaderboard.html" class="text-sm text-quiz-600 hover:text-quiz-700 font-bold flex items-center gap-1.5 group">
-          Lihat Peringkat <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-        </a>
-      </div>
-    </section>
+      <!-- STATE B: SUDAH LOGIN SEBAGAI UMKM (DASHBOARD WARUNG + SERVER KOMUNITAS DISCORD) -->
+      <div id="umkm-unlocked-view" class="hidden space-y-8">
 
-    <!-- ===== CARA BELI SECTION ===== -->
-    <section id="cara-beli" class="mb-24 scroll-mt-24">
-      <div class="text-center mb-12">
-        <span class="inline-flex items-center gap-1.5 px-4 py-1.5 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-full text-xs font-bold tracking-wider mb-3">
-          <i class="fas fa-shopping-bag"></i> MUDAH & CEPAT
-        </span>
-        <h2 class="font-display text-3xl md:text-4xl font-extrabold text-stone-900">
-          Cara <span class="gradient-text">Dukung UMKM</span> di MojoRasa
-        </h2>
-        <p class="text-stone-600 max-w-2xl mx-auto mt-3 text-sm sm:text-base">Belanja langsung dari pengrajin kuliner Mojokerto dan daerah hanya dalam 4 langkah mudah</p>
-      </div>
+        <!-- 1. DASHBOARD KELOLA WARUNG & KAS KOPERASI (KHUSUS UMKM) -->
+        <div class="bg-white border border-amber-200 rounded-[2rem] p-6 sm:p-8 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-stone-100">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-amber-500 text-stone-950 font-extrabold flex items-center justify-center text-lg">
+                <i class="fas fa-store"></i>
+              </div>
+              <div>
+                <h3 id="dashboard-umkm-title" class="font-bold text-lg text-stone-900">Panel Kontrol Mitra UMKM</h3>
+                <p id="dashboard-umkm-subtitle" class="text-xs text-stone-500">Terverifikasi sebagai Anggota Paguyuban UMKM Mojokerto</p>
+              </div>
+            </div>
+            <button onclick="logoutUMKM()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-4 py-2 rounded-xl text-xs font-bold transition">
+              <i class="fas fa-sign-out-alt mr-1"></i> Keluar Akun UMKM
+            </button>
+          </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-        <div class="guide-card bg-white rounded-3xl p-7 text-center card-modern border border-stone-200/80 shadow-sm relative">
-          <div class="w-14 h-14 rounded-2xl bg-amber-100 flex items-center justify-center mx-auto mb-5 text-xl font-extrabold text-amber-700 shadow-inner">1</div>
-          <h3 class="font-bold text-lg text-stone-900 mb-2">Pilih Produk Lokal</h3>
-          <p class="text-stone-600 text-sm leading-relaxed">Temukan kuliner khas Mojokerto & daerah dari pelaku UMKM terkurasi</p>
-        </div>
-        <div class="guide-card bg-white rounded-3xl p-7 text-center card-modern border border-stone-200/80 shadow-sm relative">
-          <div class="w-14 h-14 rounded-2xl bg-amber-100 flex items-center justify-center mx-auto mb-5 text-xl font-extrabold text-amber-700 shadow-inner">2</div>
-          <h3 class="font-bold text-lg text-stone-900 mb-2">Tambah ke Keranjang</h3>
-          <p class="text-stone-600 text-sm leading-relaxed">Klik tombol tambah pada kuliner favorit untuk dimasukkan ke keranjang</p>
-        </div>
-        <div class="guide-card bg-white rounded-3xl p-7 text-center card-modern border border-stone-200/80 shadow-sm relative">
-          <div class="w-14 h-14 rounded-2xl bg-amber-100 flex items-center justify-center mx-auto mb-5 text-xl font-extrabold text-amber-700 shadow-inner">3</div>
-          <h3 class="font-bold text-lg text-stone-900 mb-2">Isi Data Pengiriman</h3>
-          <p class="text-stone-600 text-sm leading-relaxed">Lengkapi alamat tujuan di area Mojokerto maupun pengiriman luar kota</p>
-        </div>
-        <div class="guide-card bg-white rounded-3xl p-7 text-center card-modern border border-stone-200/80 shadow-sm relative">
-          <div class="w-14 h-14 rounded-2xl bg-amber-100 flex items-center justify-center mx-auto mb-5 text-xl font-extrabold text-amber-700 shadow-inner">4</div>
-          <h3 class="font-bold text-lg text-stone-900 mb-2">Bayar & Terima</h3>
-          <p class="text-stone-600 text-sm leading-relaxed">Pesanan diproses langsung oleh UMKM dan diantar hangat ke rumahmu</p>
-        </div>
-      </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Form Tambah Menu Baru ke Katalog Pembeli -->
+            <form onsubmit="tambahProdukOlehUMKM(event)" class="bg-stone-50 border border-stone-200/80 rounded-2xl p-5">
+              <h4 class="font-bold text-sm text-stone-900 mb-3 flex items-center gap-2">
+                <i class="fas fa-plus-circle text-emerald-600"></i> Tambah Menu Baru ke Katalog Pembeli
+              </h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                <input type="text" id="new-prod-nama" required placeholder="Nama Makanan/Minuman" class="border border-stone-200 bg-white rounded-xl px-3 py-2 text-xs">
+                <input type="number" id="new-prod-harga" required min="1000" step="500" placeholder="Harga (Rp)" class="border border-stone-200 bg-white rounded-xl px-3 py-2 text-xs">
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                <select id="new-prod-kategori" class="border border-stone-200 bg-white rounded-xl px-3 py-2 text-xs">
+                  <option value="makanan">Kategori: Makanan Berat</option>
+                  <option value="jajanan">Kategori: Jajanan & Minuman</option>
+                </select>
+                <select id="new-prod-eco" class="border border-stone-200 bg-white rounded-xl px-3 py-2 text-xs">
+                  <option value="A+">Eco-Rating A+ (Besek/Daun)</option>
+                  <option value="A">Eco-Rating A (Paper Kraft)</option>
+                </select>
+              </div>
+              <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs transition">
+                Publikasikan ke Katalog Pembeli
+              </button>
+            </form>
 
-      <div class="mt-10 text-center">
-        <a href="kuliner.html" class="inline-flex items-center gap-2.5 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white px-8 py-4 rounded-full text-sm font-bold hover:shadow-xl transition shadow-lg shadow-amber-600/20">
-          <i class="fas fa-store"></i> Mulai Belanja Produk UMKM
-        </a>
-      </div>
-    </section>
+            <!-- Form Pencairan / Penggunaan Kas Komunitas 2% (Koperasi) -->
+            <form onsubmit="gunakanKasKoperasi(event)" class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5">
+              <h4 class="font-bold text-sm text-stone-900 mb-3 flex items-center gap-2">
+                <i class="fas fa-hand-holding-usd text-amber-600"></i> Catat Pengeluaran Kas Koperasi (2%)
+              </h4>
+              <div class="space-y-3 mb-3">
+                <input type="text" id="kas-out-ket" required placeholder="Keperluan (cth: Beli 200 Besek Bambu Grosir)" class="w-full border border-amber-200 bg-white rounded-xl px-3 py-2 text-xs">
+                <input type="number" id="kas-out-nominal" required min="5000" step="5000" placeholder="Nominal Pengeluaran (Rp)" class="w-full border border-amber-200 bg-white rounded-xl px-3 py-2 text-xs">
+              </div>
+              <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl text-xs transition">
+                Catat di Buku Kas & Umumkan di Server
+              </button>
+            </form>
+          </div>
+        </div>
 
-    <!-- ===== AI SEJARAH CARD ===== -->
-    <section class="mb-24">
-      <a href="sejarah.html" class="block relative overflow-hidden bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-700 rounded-[2.5rem] p-8 sm:p-12 text-white hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 group">
-        <div class="absolute right-0 top-0 w-96 h-96 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
-        <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-          <div>
-            <span class="inline-flex items-center gap-2 px-4 py-1.5 bg-white/20 rounded-full text-xs font-bold tracking-wider mb-4 backdrop-blur-sm">
-              <i class="fas fa-robot"></i> ARSIP BUDAYA & GASTRONOMI
-            </span>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold mb-3">AI Sejarah Kuliner & Majapahit</h2>
-            <p class="text-base sm:text-lg text-indigo-100 mb-7 max-w-xl leading-relaxed">
-              Telusuri jejak sejarah kuliner Mojokerto, warisan gastronomi era Majapahit, hingga asal-usul makanan khas daerah Nusantara secara instan!
+        <!-- 2. SERVER KOMUNITAS UMKM ALA DISCORD (KHUSUS UMKM LOGIN) -->
+        <div class="bg-[#1e1f22] text-slate-200 rounded-[2rem] overflow-hidden shadow-2xl border border-slate-800 grid grid-cols-1 lg:grid-cols-12 min-h-[540px]">
+
+          <!-- KOLOM 1: Sidebar Server & Channels (3 Kolom) -->
+          <div class="lg:col-span-3 bg-[#2b2d31] p-4 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-800">
+            <div>
+              <!-- Header Server -->
+              <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-700/70">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-amber-500 text-stone-950 font-extrabold flex items-center justify-center text-sm shadow">
+                    MR
+                  </div>
+                  <div>
+                    <h3 class="font-extrabold text-sm text-white leading-tight">Paguyuban MJK</h3>
+                    <span class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
+                      <i class="fas fa-shield-alt"></i> Koperasi Khusus UMKM
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Kategori Channel: KOPERASI & KAS -->
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-2 mb-1.5">
+                <i class="fas fa-chevron-down text-[8px] mr-1"></i> Ruang Koperasi (2%)
+              </p>
+              <div class="space-y-1 mb-5">
+                <button type="button" onclick="pilihChannelDiscord('pengumuman')" id="ch-btn-pengumuman" class="discord-ch-btn w-full text-left px-2.5 py-2 rounded-lg text-xs font-semibold flex items-center justify-between bg-[#404249] text-white transition">
+                  <span><i class="fas fa-hashtag text-slate-400 mr-1.5"></i> pengumuman-koperasi</span>
+                  <span class="bg-rose-500 text-white text-[9px] font-extrabold px-1.5 py-0.2 rounded-full">2</span>
+                </button>
+                <button type="button" onclick="pilihChannelDiscord('kas')" id="ch-btn-kas" class="discord-ch-btn w-full text-left px-2.5 py-2 rounded-lg text-xs font-semibold flex items-center justify-between text-slate-400 hover:bg-[#35373c] hover:text-slate-200 transition">
+                  <span><i class="fas fa-hashtag text-slate-400 mr-1.5"></i> laporan-kas-2-persen</span>
+                </button>
+              </div>
+
+              <!-- Kategori Channel: KOLABORASI UMKM -->
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-2 mb-1.5">
+                <i class="fas fa-chevron-down text-[8px] mr-1"></i> Kolaborasi Antar-UMKM
+              </p>
+              <div class="space-y-1">
+                <button type="button" onclick="pilihChannelDiscord('bundling')" id="ch-btn-bundling" class="discord-ch-btn w-full text-left px-2.5 py-2 rounded-lg text-xs font-semibold flex items-center justify-between text-slate-400 hover:bg-[#35373c] hover:text-slate-200 transition">
+                  <span><i class="fas fa-hashtag text-slate-400 mr-1.5"></i> kolaborasi-bundling</span>
+                </button>
+                <button type="button" onclick="pilihChannelDiscord('obrolan')" id="ch-btn-obrolan" class="discord-ch-btn w-full text-left px-2.5 py-2 rounded-lg text-xs font-semibold flex items-center justify-between text-slate-400 hover:bg-[#35373c] hover:text-slate-200 transition">
+                  <span><i class="fas fa-hashtag text-slate-400 mr-1.5"></i> obrolan-mitra-umkm</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Profil UMKM Login di Bawah Sidebar -->
+            <div class="mt-6 pt-3 border-t border-slate-700/70 bg-[#232428] p-2.5 rounded-xl flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="relative">
+                  <div id="discord-user-avatar" class="w-8 h-8 rounded-full bg-amber-500 text-stone-950 font-extrabold text-xs flex items-center justify-center">
+                    MT
+                  </div>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-[#232428] absolute bottom-0 right-0"></span>
+                </div>
+                <div>
+                  <p id="discord-active-user-label" class="text-xs font-bold text-white leading-none">Warung Mak Tun</p>
+                  <span id="discord-active-role-label" class="text-[10px] text-amber-400">Ketua Paguyuban</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KOLOM 2: Area Chat Utama & Input Pesan (6 Kolom) -->
+          <div class="lg:col-span-6 bg-[#313338] flex flex-col justify-between">
+            <div class="px-5 py-3.5 border-b border-slate-800/90 flex items-center justify-between bg-[#313338]">
+              <div>
+                <h4 id="discord-channel-title" class="font-extrabold text-sm text-white flex items-center gap-1.5">
+                  <i class="fas fa-hashtag text-slate-400"></i> pengumuman-koperasi
+                </h4>
+                <p id="discord-channel-desc" class="text-[11px] text-slate-400">Info resmi pengadaan kemasan Eco-Pack & keputusan rapat paguyuban.</p>
+              </div>
+            </div>
+
+            <!-- List Pesan Channel -->
+            <div id="discord-messages-list" class="p-5 space-y-4 overflow-y-auto max-h-[370px] flex-1"></div>
+
+            <!-- Form Kirim Pesan Khusus UMKM -->
+            <div class="p-4 pt-2 bg-[#313338]">
+              <form onsubmit="kirimPesanDiscord(event)" class="bg-[#383a40] rounded-2xl p-2.5 border border-slate-700/60">
+                <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-slate-700/60 text-[11px]">
+                  <span class="text-slate-400">Mengirim sebagai: <strong id="chat-sender-badge" class="text-amber-300">Warung Mak Tun (Ketua Paguyuban)</strong></span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input type="text" id="discord-message-input" placeholder="Tulis pesan internal UMKM ke #pengumuman-koperasi..." class="flex-1 bg-transparent text-xs sm:text-sm text-white placeholder-slate-400 px-2 py-1.5 focus:outline-none">
+                  <button type="submit" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 transition shrink-0">
+                    <i class="fas fa-paper-plane"></i> Kirim
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- KOLOM 3: Daftar Anggota Koperasi UMKM (3 Kolom) -->
+          <div class="lg:col-span-3 bg-[#2b2d31] p-4 border-t lg:border-t-0 lg:border-l border-slate-800 hidden sm:block">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400 mb-2">
+              Pengurus Koperasi — 2
             </p>
-            <div class="flex flex-wrap items-center gap-4">
-              <span class="bg-white text-indigo-700 group-hover:bg-amber-400 group-hover:text-stone-900 px-6 py-3.5 rounded-full text-sm font-bold transition-colors shadow-md">
-                Tanya AI Sejarah <i class="fas fa-arrow-right ml-2"></i>
-              </span>
-              <span class="text-indigo-200 text-xs font-medium">Gratis • Database Kuliner Daerah</span>
+            <div class="space-y-2.5 mb-5">
+              <div class="flex items-center gap-2.5">
+                <div class="relative">
+                  <div class="w-8 h-8 rounded-full bg-amber-500 text-stone-950 font-extrabold text-xs flex items-center justify-center">MT</div>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-[#2b2d31] absolute bottom-0 right-0"></span>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-amber-300 leading-tight">Warung Mak Tun</p>
+                  <span class="text-[10px] text-slate-400">Ketua Paguyuban Kedungwaru</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <div class="relative">
+                  <div class="w-8 h-8 rounded-full bg-emerald-500 text-stone-950 font-extrabold text-xs flex items-center justify-center">BC</div>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-[#2b2d31] absolute bottom-0 right-0"></span>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-emerald-300 leading-tight">Bu Cmutt (Mojosari)</p>
+                  <span class="text-[10px] text-slate-400">Bendahara Kas Komunitas 2%</span>
+                </div>
+              </div>
             </div>
-          </div>
-          <div class="flex gap-3 sm:gap-4 shrink-0">
-            <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white/15 rounded-2xl flex items-center justify-center backdrop-blur-md border border-white/20">
-              <i class="fas fa-history text-2xl sm:text-3xl"></i>
-            </div>
-            <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white/15 rounded-2xl flex items-center justify-center backdrop-blur-md border border-white/20">
-              <i class="fas fa-utensils text-2xl sm:text-3xl"></i>
-            </div>
-            <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white/15 rounded-2xl flex items-center justify-center backdrop-blur-md border border-white/20">
-              <i class="fas fa-book-open text-2xl sm:text-3xl"></i>
-            </div>
-          </div>
-        </div>
-      </a>
-    </section>
 
-    <!-- ===== UMKM MARKETPLACE ===== -->
-    <section class="mb-24 scroll-mt-24" id="umkm">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-        <div>
-          <span class="inline-flex items-center gap-1.5 px-4 py-1.5 bg-amber-100/80 text-amber-800 rounded-full text-xs font-bold tracking-wider mb-3">
-            <i class="fas fa-store"></i> ETALASE UMKM MOJOKERTO & DAERAH
-          </span>
-          <h2 class="font-display text-3xl md:text-4xl font-extrabold text-stone-900">
-            Marketplace <span class="gradient-text">Kuliner Daerah</span>
-          </h2>
-        </div>
-        <p class="text-stone-600 text-sm sm:text-base max-w-md">
-          Dukung perputaran ekonomi UMKM Mojokerto dan pelestarian resep warisan daerah langsung dari dapurnya.
-        </p>
-      </div>
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">
+              Anggota UMKM Aktif — 3
+            </p>
+            <div class="space-y-2.5 text-xs">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-sky-600 text-white font-bold text-xs flex items-center justify-center">WY</div>
+                <div>
+                  <p class="font-semibold text-slate-200 leading-tight">Warung Yacin</p>
+                  <span class="text-[10px] text-slate-400">Mitra Dawet Kutojo</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-rose-600 text-white font-bold text-xs flex items-center justify-center">WC</div>
+                <div>
+                  <p class="font-semibold text-slate-200 leading-tight">Warung Camelia</p>
+                  <span class="text-[10px] text-slate-400">Mitra Bakso Lokal</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-teal-600 text-white font-bold text-xs flex items-center justify-center">PK</div>
+                <div>
+                  <p class="font-semibold text-slate-200 leading-tight">Dapur Pak Karno</p>
+                  <span class="text-[10px] text-slate-400">Mitra Wader Trowulan</span>
+                </div>
+              </div>
+            </div>
+          </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Card 1 - Rendang -->
-        <div class="product-card card-modern bg-white rounded-3xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
-          <div>
-            <div class="overflow-hidden relative h-52 bg-stone-100">
-              <span class="absolute top-3 left-3 z-10 bg-stone-900/80 backdrop-blur-sm text-amber-300 text-[10px] font-bold px-2.5 py-1 rounded-full">
-                Mitra MojoRasa
-              </span>
-              <img src="rendang.jpeg" 
-                   alt="Rendang Padang" 
-                   class="product-image w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                   onerror="this.src='https://via.placeholder.com/400x300/f58421/ffffff?text=Rendang'">
-            </div>
-            <div class="p-5 pb-2">
-              <p class="text-xs font-semibold text-amber-700 mb-1">Kuliner Daerah • Sumbar</p>
-              <h3 class="font-bold text-lg text-stone-900 mb-1 group-hover:text-amber-600 transition">Rendang Padang</h3>
-              <p class="text-xs text-stone-500">UMKM: Mak Yun • Dapur Daerah</p>
-            </div>
-          </div>
-          <div class="p-5 pt-4 mt-2 border-t border-stone-100 flex items-center justify-between">
-            <span class="text-xl font-extrabold text-amber-700">Rp45K</span>
-            <button class="bg-amber-600 hover:bg-amber-700 text-white w-10 h-10 rounded-full flex items-center justify-center transition shadow-sm add-to-cart" data-name="Rendang Padang" data-price="45000">
-              <i class="fas fa-plus"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Card 2 - Gudeg -->
-        <div class="product-card card-modern bg-white rounded-3xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
-          <div>
-            <div class="overflow-hidden relative h-52 bg-stone-100">
-              <span class="absolute top-3 left-3 z-10 bg-stone-900/80 backdrop-blur-sm text-amber-300 text-[10px] font-bold px-2.5 py-1 rounded-full">
-                Mitra MojoRasa
-              </span>
-              <img src="gudeg.jpg" 
-                   alt="Gudeg Jogja" 
-                   class="product-image w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                   onerror="this.src='https://via.placeholder.com/400x300/f58421/ffffff?text=Gudeg'">
-            </div>
-            <div class="p-5 pb-2">
-              <p class="text-xs font-semibold text-amber-700 mb-1">Kuliner Daerah • DIY</p>
-              <h3 class="font-bold text-lg text-stone-900 mb-1 group-hover:text-amber-600 transition">Gudeg Jogja</h3>
-              <p class="text-xs text-stone-500">UMKM: Bu Gandes • Yogyakarta</p>
-            </div>
-          </div>
-          <div class="p-5 pt-4 mt-2 border-t border-stone-100 flex items-center justify-between">
-            <span class="text-xl font-extrabold text-amber-700">Rp30K</span>
-            <button class="bg-amber-600 hover:bg-amber-700 text-white w-10 h-10 rounded-full flex items-center justify-center transition shadow-sm add-to-cart" data-name="Gudeg Jogja" data-price="30000">
-              <i class="fas fa-plus"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Card 3 - Sate Madura -->
-        <div class="product-card card-modern bg-white rounded-3xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
-          <div>
-            <div class="overflow-hidden relative h-52 bg-stone-100">
-              <span class="absolute top-3 left-3 z-10 bg-amber-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
-                UMKM Jatim
-              </span>
-              <img src="sate.jpg" 
-                   alt="Sate Madura" 
-                   class="product-image w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                   onerror="this.src='https://via.placeholder.com/400x300/f58421/ffffff?text=Sate'">
-            </div>
-            <div class="p-5 pb-2">
-              <p class="text-xs font-semibold text-amber-700 mb-1">Kuliner Jawa Timur</p>
-              <h3 class="font-bold text-lg text-stone-900 mb-1 group-hover:text-amber-600 transition">Sate Madura</h3>
-              <p class="text-xs text-stone-500">UMKM: Pak Samin • Jawa Timur</p>
-            </div>
-          </div>
-          <div class="p-5 pt-4 mt-2 border-t border-stone-100 flex items-center justify-between">
-            <span class="text-xl font-extrabold text-amber-700">Rp25K</span>
-            <button class="bg-amber-600 hover:bg-amber-700 text-white w-10 h-10 rounded-full flex items-center justify-center transition shadow-sm add-to-cart" data-name="Sate Madura" data-price="25000">
-              <i class="fas fa-plus"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Card 4 - Pempek -->
-        <div class="product-card card-modern bg-white rounded-3xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
-          <div>
-            <div class="overflow-hidden relative h-52 bg-stone-100">
-              <span class="absolute top-3 left-3 z-10 bg-stone-900/80 backdrop-blur-sm text-amber-300 text-[10px] font-bold px-2.5 py-1 rounded-full">
-                Mitra MojoRasa
-              </span>
-              <img src="pempek.jpg" 
-                   alt="Pempek Palembang" 
-                   class="product-image w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                   onerror="this.src='https://via.placeholder.com/400x300/f58421/ffffff?text=Pempek'">
-            </div>
-            <div class="p-5 pb-2">
-              <p class="text-xs font-semibold text-amber-700 mb-1">Kuliner Daerah • Sumsel</p>
-              <h3 class="font-bold text-lg text-stone-900 mb-1 group-hover:text-amber-600 transition">Pempek Palembang</h3>
-              <p class="text-xs text-stone-500">UMKM: Kapal Saga • Sumsel</p>
-            </div>
-          </div>
-          <div class="p-5 pt-4 mt-2 border-t border-stone-100 flex items-center justify-between">
-            <span class="text-xl font-extrabold text-amber-700">Rp35K</span>
-            <button class="bg-amber-600 hover:bg-amber-700 text-white w-10 h-10 rounded-full flex items-center justify-center transition shadow-sm add-to-cart" data-name="Pempek Palembang" data-price="35000">
-              <i class="fas fa-plus"></i>
-            </button>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== AFILIASI SECTION ===== -->
-    <section class="mb-12 bg-white rounded-[2.5rem] p-8 sm:p-12 md:p-14 border border-stone-200/80 shadow-lg shadow-stone-200/30" id="afiliasi">
-      <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
-        <div class="lg:w-1/2">
-          <span class="inline-flex items-center gap-1.5 px-4 py-1.5 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-full text-xs font-bold tracking-wider mb-4">
-            <i class="fas fa-hand-holding-usd"></i> KOLABORASI KREATOR & UMKM MOJOKERTO
-          </span>
-          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-stone-900 mb-4 leading-tight">
-            Dapatkan <span class="gradient-text">Komisi</span> Sambil Bantu UMKM Lokal Laris
-          </h2>
-          <p class="text-stone-600 text-base sm:text-lg mb-7 leading-relaxed">
-            Daftar gratis sebagai afiliator MojoRasa, promosikan kuliner khas Mojokerto & Nusantara, dan raih komisi dari setiap transaksi yang kamu referensikan.
-          </p>
-          <ul class="space-y-3.5 mb-8">
-            <li class="flex items-center gap-3 text-sm font-medium text-stone-700">
-              <div class="w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 shrink-0">
-                <i class="fas fa-check text-xs"></i>
-              </div>
-              <span>Link afiliasi unik untuk setiap produk UMKM Mojokerto & daerah</span>
-            </li>
-            <li class="flex items-center gap-3 text-sm font-medium text-stone-700">
-              <div class="w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 shrink-0">
-                <i class="fas fa-check text-xs"></i>
-              </div>
-              <span>Pantau klik & konversi penjualan secara real-time</span>
-            </li>
-            <li class="flex items-center gap-3 text-sm font-medium text-stone-700">
-              <div class="w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 shrink-0">
-                <i class="fas fa-check text-xs"></i>
-              </div>
-              <span>Komisi dibayar otomatis tanpa potongan tersembunyi</span>
-            </li>
-          </ul>
-          <button class="bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white px-8 py-4 rounded-full text-sm font-bold hover:shadow-lg transition shadow-md">
-            Daftar Afiliasi Sekarang
-          </button>
-        </div>
-        <div class="lg:w-1/2 w-full">
-          <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=600&h=400&fit=crop" 
-               class="rounded-3xl shadow-xl w-full h-auto object-cover" 
-               alt="Afiliasi UMKM Mojokerto MojoRasa"
-               onerror="this.src='https://via.placeholder.com/600x400/f58421/ffffff?text=Afiliasi+MojoRasa'">
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- ===== FOOTER ===== -->
-  <footer class="bg-stone-950 text-stone-400 pt-16 pb-10 border-t border-stone-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-        <div>
-          <div class="flex items-center gap-3 mb-4">
-            <img src="https://i.ibb.co.com/QdvhmJc/citarasa-logo.png" 
-                 alt="MojoRasa Logo" 
-                 class="w-9 h-9 rounded-xl object-cover"
-                 onerror="this.src='https://via.placeholder.com/32x32/f58421/ffffff?text=MR'">
-            <span class="text-white font-extrabold text-xl tracking-tight">Mojo<span class="text-amber-500">Rasa</span></span>
-          </div>
-          <p class="text-sm leading-relaxed text-stone-400">
-            Platform digital pemberdayaan UMKM kuliner Mojokerto dan pelestarian kekayaan gastronomi daerah Nusantara.
-          </p>
-        </div>
-        <div>
-          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Jelajahi</h4>
-          <ul class="space-y-2.5 text-sm">
-            <li><a href="#beranda" class="hover:text-amber-400 transition">Beranda</a></li>
-            <li><a href="kuliner.html" class="hover:text-amber-400 transition">Kuliner Daerah</a></li>
-            <li><a href="#umkm" class="hover:text-amber-400 transition">UMKM Mojokerto</a></li>
-            <li><a href="sejarah.html" class="hover:text-amber-400 transition">AI Sejarah</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Program</h4>
-          <ul class="space-y-2.5 text-sm">
-            <li><a href="reward.html" class="hover:text-amber-400 transition">Reward</a></li>
-            <li><a href="#afiliasi" class="hover:text-amber-400 transition">Afiliasi</a></li>
-            <li><a href="leaderboard.html" class="hover:text-amber-400 transition">Leaderboard</a></li>
-            <li><a href="premium.html" class="hover:text-amber-400 transition">Premium</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Ikuti Kami</h4>
-          <div class="flex gap-3">
-            <a href="#" class="w-10 h-10 rounded-full bg-stone-900 hover:bg-amber-600 text-stone-300 hover:text-white flex items-center justify-center transition"><i class="fab fa-facebook-f text-sm"></i></a>
-            <a href="#" class="w-10 h-10 rounded-full bg-stone-900 hover:bg-amber-600 text-stone-300 hover:text-white flex items-center justify-center transition"><i class="fab fa-instagram text-sm"></i></a>
-            <a href="#" class="w-10 h-10 rounded-full bg-stone-900 hover:bg-amber-600 text-stone-300 hover:text-white flex items-center justify-center transition"><i class="fab fa-twitter text-sm"></i></a>
-            <a href="#" class="w-10 h-10 rounded-full bg-stone-900 hover:bg-amber-600 text-stone-300 hover:text-white flex items-center justify-center transition"><i class="fab fa-tiktok text-sm"></i></a>
-          </div>
-        </div>
-      </div>
-      <div class="border-t border-stone-800/80 pt-8 text-center text-xs text-stone-500">
-        © 2026 MojoRasa - Pemberdayaan UMKM Mojokerto & Pelestarian Kuliner Daerah
-      </div>
+  <footer class="bg-stone-950 text-stone-400 pt-12 pb-8 border-t border-stone-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="text-white font-extrabold text-xl tracking-tight">MOJO<span class="text-amber-500">RASA</span></span>
+      <p class="text-xs text-stone-400 mt-1.5 mb-4">Koperasi Digital & Ekonomi Gotong Royong UMKM Mojokerto (SDG 12)</p>
+      <p class="text-[11px] text-stone-500">© 2026 MojoRasa — Portal Pembeli & Ruang Internal Mitra UMKM</p>
     </div>
   </footer>
 
-  <!-- ===== CHATBOT MOJORASA ===== -->
-  <div id="chatbot-toggle" title="Tanya MojoRasa">
-    <i class="fas fa-comment-alt"></i>
+  <!-- ===== MODAL LOGIN KHUSUS MITRA UMKM ===== -->
+  <div id="modal-login-umkm" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-stone-100 mb-5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-500 text-stone-950 flex items-center justify-center font-extrabold">
+            <i class="fas fa-store"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-base text-stone-900">Login Khusus Mitra UMKM</h3>
+            <p class="text-[11px] text-stone-500">Masuk ke Dashboard & Server Koperasi</p>
+          </div>
+        </div>
+        <button onclick="tutupModalLoginUMKM()" class="text-stone-400 hover:text-stone-700 text-2xl leading-none">&times;</button>
+      </div>
+
+      <!-- Tombol 1-Klik Login Demo untuk Presentasi / Testing -->
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 mb-5">
+        <p class="text-[11px] font-bold text-amber-800 mb-2"><i class="fas fa-bolt mr-1"></i> Akses Cepat Akun Mitra Terdaftar:</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="loginCepatUMKM('Warung Mak Tun', 'Ketua Paguyuban', 'MT', '6285655882725', 'Kedungwaru')" class="bg-white hover:bg-amber-100 border border-amber-300 text-stone-800 text-xs font-bold py-2 px-2.5 rounded-xl transition text-left">
+            <span class="block text-amber-700 text-[10px]">Ketua Paguyuban</span>
+            Warung Mak Tun
+          </button>
+          <button type="button" onclick="loginCepatUMKM('Bu Cmutt (Mojosari)', 'Bendahara Kas 2%', 'BC', '6285730553648', 'Mojosari')" class="bg-white hover:bg-amber-100 border border-amber-300 text-stone-800 text-xs font-bold py-2 px-2.5 rounded-xl transition text-left">
+            <span class="block text-emerald-700 text-[10px]">Bendahara Kas</span>
+            Bu Cmutt
+          </button>
+        </div>
+      </div>
+
+      <!-- Form Login Manual -->
+      <form onsubmit="prosesLoginManualUMKM(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Nomor WhatsApp Mitra UMKM</label>
+          <input type="text" id="login-wa-input" required placeholder="Contoh: 6285655882725" class="w-full border border-stone-200 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-amber-500">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">PIN Koperasi (Default: 1234)</label>
+          <input type="password" id="login-pin-input" required placeholder="••••" value="1234" class="w-full border border-stone-200 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-amber-500">
+        </div>
+        <p id="login-error-msg" class="text-xs text-rose-600 font-semibold hidden"></p>
+        <button type="submit" class="w-full bg-stone-900 hover:bg-amber-600 text-white font-bold py-3 rounded-xl text-xs sm:text-sm transition shadow">
+          Masuk ke Ruang UMKM
+        </button>
+      </form>
+    </div>
   </div>
 
-  <div id="chatbot-citarasa">
-    <div id="chatbot-header">
-      <span><i class="fas fa-robot mr-2"></i> MojoRasa - UMKM Mojokerto & Kuliner</span>
-      <button id="chatbot-close" class="text-white text-2xl leading-5">&times;</button>
-    </div>
-    <div id="chatbot-messages">
-      <div class="chatbot-message bot">
-        🌾 Halo! Saya asisten MojoRasa. 
-        <br><br>
-        Saya siap membantu kamu:
-- Eksplorasi UMKM kuliner Mojokerto
-- Melestarikan kuliner khas daerah
-- Cara beli produk UMKM lokal
-- Program reward & afiliasi
-        <br><br>
-        💡 Coba tanya: "rekomendasi kuliner khas Mojokerto?"
+  <!-- ===== MODAL KERANJANG & CHECKOUT DIRECT WA (PEMBELI) ===== -->
+  <div id="modal-checkout" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-stone-100 mb-4">
+        <h3 class="font-bold text-lg text-stone-900 flex items-center gap-2">
+          <i class="fab fa-whatsapp text-emerald-600 text-xl"></i> Keranjang & Order Langsung WA
+        </h3>
+        <button onclick="tutupModalCheckout()" class="text-stone-400 hover:text-stone-700 text-2xl leading-none">&times;</button>
       </div>
-    </div>
-    <div id="chatbot-input-container">
-      <input type="text" id="chatbot-input" placeholder="Tanya tentang UMKM Mojokerto & kuliner...">
-      <button id="chatbot-send">
-        <i class="fas fa-paper-plane"></i>
+
+      <div id="list-keranjang" class="space-y-2.5 max-h-48 overflow-y-auto mb-4 text-sm"></div>
+
+      <div class="mb-4">
+        <label class="block text-[11px] font-bold uppercase text-stone-500 mb-1">Kode Voucher Culture Quest</label>
+        <div class="flex gap-2">
+          <input type="text" id="input-voucher-wa" placeholder="Masukkan kode (cth: MAJAPAHIT5K)" class="flex-1 border border-stone-200 rounded-xl px-3 py-2 text-xs font-mono uppercase">
+          <button type="button" onclick="terapkanVoucher()" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold px-3.5 py-2 rounded-xl text-xs transition">
+            Gunakan
+          </button>
+        </div>
+        <p id="voucher-status-text" class="text-[11px] mt-1 font-semibold"></p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+        <input type="text" id="checkout-nama" placeholder="Nama Pemesan" class="border border-stone-200 rounded-xl px-3 py-2 text-xs">
+        <input type="text" id="checkout-alamat" placeholder="Alamat / Lokasi Antar" class="border border-stone-200 rounded-xl px-3 py-2 text-xs">
+      </div>
+
+      <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-4 mb-5 space-y-1.5 text-xs">
+        <div class="flex justify-between text-stone-600">
+          <span>Subtotal Produk UMKM:</span>
+          <span id="checkout-subtotal" class="font-bold text-stone-900">Rp0</span>
+        </div>
+        <div id="row-diskon-voucher" class="hidden justify-between text-emerald-700 font-bold">
+          <span>Diskon Voucher Culture Quest:</span>
+          <span>-Rp5.000</span>
+        </div>
+        <div class="flex justify-between text-amber-800 font-semibold">
+          <span>Alokasi Kas Komunitas (2%):</span>
+          <span id="checkout-kas">Rp0</span>
+        </div>
+        <div class="pt-2 border-t border-amber-200 flex justify-between text-sm font-extrabold text-stone-900">
+          <span>Total Bayar ke UMKM:</span>
+          <span id="checkout-total" class="text-emerald-700">Rp0</span>
+        </div>
+      </div>
+
+      <button type="button" onclick="prosesCheckoutKeranjangWA()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition">
+        <i class="fab fa-whatsapp text-lg"></i> Kirim Pesanan ke WhatsApp UMKM
       </button>
     </div>
   </div>
 
-  <!-- ===== JAVASCRIPT ===== -->
-  <script src="script.js"></script>
+  <!-- ===== SCRIPT INTERAKTIF LENGKAP ===== -->
+  <script>
+    // ==================== DATA AKUN & PRODUK UMKM ====================
+    const akunMitraUMKM = [
+      { wa: '6285655882725', pin: '1234', nama: 'Warung Mak Tun', role: 'Ketua Paguyuban', avatar: 'MT', lokasi: 'Kedungwaru' },
+      { wa: '6285730553648', pin: '1234', nama: 'Bu Cmutt (Mojosari)', role: 'Bendahara Kas 2%', avatar: 'BC', lokasi: 'Mojosari' },
+      { wa: '6281515851910', pin: '1234', nama: 'Warung Yacin', role: 'Mitra UMKM', avatar: 'WY', lokasi: 'Kutojo' },
+      { wa: '6285895122933', pin: '1234', nama: 'Warung Camelia', role: 'Mitra UMKM', avatar: 'WC', lokasi: 'Kedungwaru' }
+    ];
+
+    const defaultProdukUMKM = [
+      {
+        id: 1,
+        nama: 'Onde-Onde Mojokerto',
+        harga: 25000,
+        umkm: 'Onde-Onde Bu Cmutt',
+        lokasi: 'Mojosari, Mojokerto',
+        cp: '6285730553648',
+        kategori: 'jajanan',
+        ecoRating: 'A+',
+        kemasan: 'Besek Bambu Lokal',
+        gambar: 'onde onde mojokerto.jpg',
+        fallback: 'https://via.placeholder.com/400x300/f58421/ffffff?text=Onde-Onde'
+      },
+      {
+        id: 2,
+        nama: 'Gado-Gado Bumbu Ulek',
+        harga: 15000,
+        umkm: 'Warung Mak Tun',
+        lokasi: 'Kedungwaru, Ds. Pesanggrahan',
+        cp: '6285655882725',
+        kategori: 'makanan',
+        ecoRating: 'A+',
+        kemasan: 'Pincuk Daun Pisang & Kraft',
+        gambar: 'gado.jpg',
+        fallback: 'https://via.placeholder.com/400x300/f58421/ffffff?text=Gado-Gado'
+      },
+      {
+        id: 3,
+        nama: 'Sambel Wader Segaran',
+        harga: 30000,
+        umkm: 'Dapur Pak Karno',
+        lokasi: 'Trowulan, Mojokerto',
+        cp: '6281234567890',
+        kategori: 'makanan',
+        ecoRating: 'A+',
+        kemasan: 'Toples Kaca Guna Ulang',
+        gambar: 'Sambelwader.jpg',
+        fallback: 'https://via.placeholder.com/400x300/f58421/ffffff?text=Sambel+Wader'
+      },
+      {
+        id: 4,
+        nama: 'Sate Keong Bumbu Kacang',
+        harga: 20000,
+        umkm: 'Warung Mak Tin',
+        lokasi: 'Bangsal, Mojokerto',
+        cp: '6281234567890',
+        kategori: 'makanan',
+        ecoRating: 'A+',
+        kemasan: 'Bungkus Daun Jati',
+        gambar: 'satekeong.jpg',
+        fallback: 'https://via.placeholder.com/400x300/f58421/ffffff?text=Sate+Keong'
+      },
+      {
+        id: 5,
+        nama: 'Bakso Daging Sapi Lokal',
+        harga: 10000,
+        umkm: 'Warung Camelia (Dewi Aisyah)',
+        lokasi: 'Kedungwaru, Mojokerto',
+        cp: '6285895122933',
+        kategori: 'makanan',
+        ecoRating: 'A',
+        kemasan: 'Paper Bowl Food-Grade',
+        gambar: 'bakso.jpg',
+        fallback: 'https://via.placeholder.com/400x300/f58421/ffffff?text=Bakso'
+      },
+      {
+        id: 6,
+        nama: 'Es Dawet Gula Aren',
+        harga: 5000,
+        umkm: 'Warung Yacin',
+        lokasi: 'Dsn. Jasepo, Kutojo',
+        cp: '6281515851910',
+        kategori: 'jajanan',
+        ecoRating: 'A',
+        kemasan: 'Paper Cup Biodegradable',
+        gambar: 'dawet.jpg',
+        fallback: 'https://via.placeholder.com/400x300/f58421/ffffff?text=Es+Dawet'
+      }
+    ];
+
+    let produkUMKM = JSON.parse(localStorage.getItem('mojorasa_produk_umkm')) || defaultProdukUMKM;
+    let currentUMKM = JSON.parse(localStorage.getItem('mojorasa_logged_umkm')) || null;
+
+    // ==================== HELPER NOTIFIKASI & FORMAT ====================
+    function formatRupiah(angka) {
+      return 'Rp' + angka.toLocaleString('id-ID');
+    }
+
+    function showToast(pesan, warna = 'bg-stone-900') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = `${warna} text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl toast-enter flex items-center gap-2`;
+      el.innerHTML = pesan;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // ==================== SISTEM LOGIN & PEMISAHAN ROLE UMKM VS PEMBELI ====================
+    function bukaModalLoginUMKM() {
+      document.getElementById('login-error-msg').classList.add('hidden');
+      const modal = document.getElementById('modal-login-umkm');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function tutupModalLoginUMKM() {
+      const modal = document.getElementById('modal-login-umkm');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function loginCepatUMKM(nama, role, avatar, wa, lokasi) {
+      currentUMKM = { nama, role, avatar, wa, lokasi };
+      localStorage.setItem('mojorasa_logged_umkm', JSON.stringify(currentUMKM));
+      tutupModalLoginUMKM();
+      terapkanStatusAuth();
+      showToast(`<i class="fas fa-check-circle text-amber-400"></i> Selamat datang, ${nama}!`, 'bg-stone-900');
+      document.getElementById('ruang-umkm').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function prosesLoginManualUMKM(e) {
+      e.preventDefault();
+      const wa = document.getElementById('login-wa-input').value.trim();
+      const pin = document.getElementById('login-pin-input').value.trim();
+      const errEl = document.getElementById('login-error-msg');
+
+      const akun = akunMitraUMKM.find(a => a.wa === wa && a.pin === pin);
+      if (!akun) {
+        errEl.innerText = 'Nomor WhatsApp tidak terdaftar sebagai mitra UMKM atau PIN salah.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      loginCepatUMKM(akun.nama, akun.role, akun.avatar, akun.wa, akun.lokasi);
+    }
+
+    function logoutUMKM() {
+      currentUMKM = null;
+      localStorage.removeItem('mojorasa_logged_umkm');
+      terapkanStatusAuth();
+      showToast('<i class="fas fa-sign-out-alt text-amber-400"></i> Anda keluar dari Mode Mitra UMKM (Kembali ke Mode Pembeli).');
+    }
+
+    function terapkanStatusAuth() {
+      const lockedView = document.getElementById('umkm-locked-view');
+      const unlockedView = document.getElementById('umkm-unlocked-view');
+      const sessionBanner = document.getElementById('umkm-session-banner');
+      const navAuthArea = document.getElementById('nav-auth-area');
+      const mobileAuthArea = document.getElementById('mobile-auth-area');
+      const navLockIcon = document.getElementById('nav-lock-icon');
+
+      if (currentUMKM) {
+        // Mode Mitra UMKM Aktif
+        lockedView.classList.add('hidden');
+        unlockedView.classList.remove('hidden');
+        sessionBanner.classList.remove('hidden');
+
+        navLockIcon.className = 'fas fa-unlock text-xs text-emerald-600';
+        document.getElementById('session-umkm-name').innerText = `${currentUMKM.nama} • ${currentUMKM.role}`;
+        document.getElementById('dashboard-umkm-title').innerText = `Panel Warung: ${currentUMKM.nama}`;
+        document.getElementById('dashboard-umkm-subtitle').innerText = `Role: ${currentUMKM.role} • Lokasi: ${currentUMKM.lokasi}`;
+
+        // Update identitas di Server Komunitas Discord
+        document.getElementById('discord-user-avatar').innerText = currentUMKM.avatar;
+        document.getElementById('discord-active-user-label').innerText = currentUMKM.nama;
+        document.getElementById('discord-active-role-label').innerText = currentUMKM.role;
+        document.getElementById('chat-sender-badge').innerText = `${currentUMKM.nama} (${currentUMKM.role})`;
+
+        navAuthArea.innerHTML = `
+          <button onclick="logoutUMKM()" class="bg-amber-100 hover:bg-rose-100 text-amber-900 hover:text-rose-800 border border-amber-300 px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 transition">
+            <i class="fas fa-store text-amber-600"></i> ${currentUMKM.avatar} • Keluar
+          </button>
+        `;
+        mobileAuthArea.innerHTML = `
+          <button onclick="toggleMobileMenu(); logoutUMKM();" class="w-full bg-rose-600 text-white py-2.5 rounded-xl text-xs font-bold">
+            Keluar Akun (${currentUMKM.nama})
+          </button>
+        `;
+      } else {
+        // Mode Pembeli (Default)
+        lockedView.classList.remove('hidden');
+        unlockedView.classList.add('hidden');
+        sessionBanner.classList.add('hidden');
+        navLockIcon.className = 'fas fa-lock text-xs';
+
+        navAuthArea.innerHTML = `
+          <button onclick="bukaModalLoginUMKM()" class="bg-stone-900 hover:bg-amber-600 text-white px-4 py-2.5 rounded-full text-xs font-bold tracking-wide transition-all duration-300 shadow-sm flex items-center gap-2">
+            <i class="fas fa-store text-amber-400"></i>
+            <span>Login UMKM</span>
+          </button>
+        `;
+        mobileAuthArea.innerHTML = `
+          <button onclick="toggleMobileMenu(); bukaModalLoginUMKM();" class="w-full bg-stone-900 text-white py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2">
+            <i class="fas fa-store text-amber-400"></i> Login Mitra UMKM
+          </button>
+        `;
+      }
+    }
+
+    // Aksi Khusus Mitra UMKM: Tambah Menu Baru
+    function tambahProdukOlehUMKM(e) {
+      e.preventDefault();
+      if (!currentUMKM) return;
+
+      const nama = document.getElementById('new-prod-nama').value.trim();
+      const harga = parseInt(document.getElementById('new-prod-harga').value);
+      const kategori = document.getElementById('new-prod-kategori').value;
+      const ecoRating = document.getElementById('new-prod-eco').value;
+
+      const produkBaru = {
+        id: Date.now(),
+        nama: nama,
+        harga: harga,
+        umkm: currentUMKM.nama,
+        lokasi: `${currentUMKM.lokasi}, Mojokerto`,
+        cp: currentUMKM.wa,
+        kategori: kategori,
+        ecoRating: ecoRating,
+        kemasan: ecoRating === 'A+' ? 'Besek Bambu & Daun' : 'Paper Kraft Eco',
+        gambar: 'onde onde mojokerto.jpg',
+        fallback: 'https://via.placeholder.com/400x300/f58421/ffffff?text=Menu+Baru'
+      };
+
+      produkUMKM.unshift(produkBaru);
+      localStorage.setItem('mojorasa_produk_umkm', JSON.stringify(produkUMKM));
+      renderKatalogUMKM('all');
+      initCustomBundling();
+
+      e.target.reset();
+      showToast(`<i class="fas fa-check-circle text-emerald-400"></i> Menu "${nama}" berhasil ditambahkan ke Katalog Pembeli!`, 'bg-emerald-800');
+    }
+
+    // Aksi Khusus Mitra UMKM: Catat Pengeluaran Kas Koperasi 2%
+    function gunakanKasKoperasi(e) {
+      e.preventDefault();
+      if (!currentUMKM) return;
+
+      const ket = document.getElementById('kas-out-ket').value.trim();
+      const nominal = parseInt(document.getElementById('kas-out-nominal').value);
+
+      if (nominal > saldoKas) {
+        showToast('<i class="fas fa-exclamation-triangle text-amber-400"></i> Nominal melebihi saldo Kas Komunitas!', 'bg-rose-800');
+        return;
+      }
+
+      saldoKas -= nominal;
+      logKas.unshift({ ket: `[Pengeluaran] ${ket} (${currentUMKM.nama})`, nominal: -nominal, waktu: 'Baru saja' });
+      localStorage.setItem('mojorasa_saldo_kas', saldoKas);
+      localStorage.setItem('mojorasa_log_kas', JSON.stringify(logKas));
+      renderKasKomunitas();
+
+      // Otomatis kirim pengumuman ke channel #laporan-kas-2-persen
+      discordMessages.kas.push({
+        sender: currentUMKM.nama,
+        role: currentUMKM.role,
+        avatar: currentUMKM.avatar,
+        color: 'bg-amber-500 text-stone-950',
+        time: 'Baru saja',
+        text: `📤 Pencairan Kas Koperasi sebesar ${formatRupiah(nominal)} untuk keperluan: "${ket}". Sisa saldo kas: ${formatRupiah(saldoKas)}.`
+      });
+      localStorage.setItem('mojorasa_discord_msgs', JSON.stringify(discordMessages));
+      pilihChannelDiscord('kas');
+
+      e.target.reset();
+      showToast(`<i class="fas fa-receipt text-amber-400"></i> Pengeluaran kas ${formatRupiah(nominal)} tercatat & diumumkan!`, 'bg-stone-900');
+    }
+
+    // ==================== FITUR 1: RULE-BASED AI & 3 MISI CULTURE QUEST ====================
+    const knowledgeBaseAI = [
+      {
+        keywords: ['onde', 'wijen', 'cheng ho', 'kacang hijau'],
+        judul: '🟡 Onde-Onde Mojokerto (Akulturasi Majapahit & Tiongkok)',
+        isi: 'Onde-onde hadir sejak abad ke-14 pada masa kejayaan Kerajaan Majapahit melalui jalur perdagangan Laksamana Cheng Ho. Di Mojokerto, kue bulat berbalut biji wijen ini melambangkan keberuntungan, persaudaraan, dan kemakmuran masyarakat.'
+      },
+      {
+        keywords: ['wader', 'segaran', 'trowulan', 'ikan', 'sambel'],
+        judul: '🐟 Sambel Wader Trowulan (Warisan Kolam Segaran)',
+        isi: 'Ikan wader merupakan ikan air tawar endemik dari sungai dan Kolam Segaran—kolam kuno peninggalan Kerajaan Majapahit di Trowulan. Digoreng renyah dan disajikan dengan sambal cobek segar, hidangan ini menjadi ikon kuliner sejarah Mojokerto.'
+      },
+      {
+        keywords: ['keong', 'tutut', 'sate', 'sawah'],
+        judul: '🍢 Sate Keong Sawah (Kearifan Lokal Agraris)',
+        isi: 'Berakar dari tradisi agraris masyarakat pedesaan Mojokerto, keong sawah diolah dengan bumbu rempah Nusantara dan dibakar dengan tusuk bambu, menghadirkan sumber protein rakyat yang ramah lingkungan.'
+      },
+      {
+        keywords: ['majapahit', 'sejarah', 'gastronomi', 'raja', 'kuliner'],
+        judul: '🏛️ Jejak Gastronomi Kerajaan Majapahit',
+        isi: 'Dalam kitab Negarakertagama, perjamuan kerajaan di Majapahit menyajikan aneka olahan ikan sungai, umbi-umbian, serta minuman fermentasi nira. MojoRasa mengajak Gen Z melestarikan warisan resep tersebut langsung dari dapur UMKM lokal.'
+      }
+    ];
+
+    function tanyaAISejarah(kataKunci) {
+      const q = kataKunci.toLowerCase();
+      const cocok = knowledgeBaseAI.find(item => item.keywords.some(k => q.includes(k)));
+      const box = document.getElementById('ai-sejarah-text');
+
+      if (cocok) {
+        box.innerHTML = `<strong class="text-amber-300 block mb-1.5">${cocok.judul}</strong><span>${cocok.isi}</span>`;
+      } else {
+        box.innerHTML = `<strong class="text-amber-300 block mb-1.5">🔍 Arsip Kuliner Nusantara</strong><span>Topik "<em>${kataKunci}</em>" sedang dikurasi. Coba tanyakan tentang <strong>Onde-onde Mojokerto</strong>, <strong>Sambel Wader Kolam Segaran</strong>, <strong>Sate Keong</strong>, atau <strong>Gastronomi Majapahit</strong>!</span>`;
+      }
+    }
+
+    function prosesTanyaBebasAI(e) {
+      e.preventDefault();
+      const input = document.getElementById('input-tanya-ai');
+      if (!input.value.trim()) return;
+      tanyaAISejarah(input.value.trim());
+      input.value = '';
+    }
+
+    const daftarMisiQuest = [
+      {
+        pertanyaan: '1. Kolam kuno peninggalan Kerajaan Majapahit di Trowulan yang menjadi inspirasi sejarah Sambel Wader adalah...',
+        opsi: ['A. Kolam Segaran', 'B. Candi Tikus', 'C. Gapura Wringin Lawang'],
+        jawabanBenar: 0,
+        petunjuk: 'Klik tombol "🐟 Sambel Wader" di Pustakawan AI sebelah kiri!'
+      },
+      {
+        pertanyaan: '2. Onde-onde masuk ke Nusantara pada era Majapahit melalui jalur perdagangan tokoh pelaut Tiongkok bernama...',
+        opsi: ['A. Marcopolo', 'B. Laksamana Cheng Ho', 'C. Ibnu Battuta'],
+        jawabanBenar: 1,
+        petunjuk: 'Klik tombol "🟡 Onde-onde" di Pustakawan AI untuk melihat jawabannya!'
+      },
+      {
+        pertanyaan: '3. Kitab kuno peninggalan Majapahit yang mencatat tradisi jamuan makan & gastronomi Nusantara adalah...',
+        opsi: ['A. Kitab Sutasoma', 'B. Kitab Negarakertagama', 'C. Kitab Pararaton'],
+        jawabanBenar: 1,
+        petunjuk: 'Klik tombol "🏛️ Gastronomi Majapahit" di sebelah kiri!'
+      }
+    ];
+
+    let misiIndex = 0;
+    let questXP = 0;
+
+    function renderMisiQuest() {
+      const stepLabel = document.getElementById('quest-step-label');
+      const qText = document.getElementById('quest-question');
+      const qOptions = document.getElementById('quest-options');
+      const feedback = document.getElementById('quest-feedback');
+
+      if (misiIndex >= daftarMisiQuest.length) {
+        stepLabel.innerText = 'SEMUA MISI SELESAI (3/3)';
+        qText.innerHTML = '🎉 Selamat! Kamu telah menaklukkan seluruh tantangan Culture Quest Majapahit!';
+        qOptions.innerHTML = '';
+        feedback.innerHTML = '';
+        document.getElementById('quest-reward-box').classList.remove('hidden');
+        return;
+      }
+
+      const misi = daftarMisiQuest[misiIndex];
+      stepLabel.innerText = `Misi ${misiIndex + 1} dari ${daftarMisiQuest.length}`;
+      qText.innerText = misi.pertanyaan;
+      feedback.innerHTML = '';
+
+      qOptions.innerHTML = misi.opsi.map((teks, idx) => `
+        <button type="button" onclick="jawabMisiQuest(${idx})" class="w-full text-left px-4 py-3 rounded-xl border border-stone-200 hover:border-indigo-500 hover:bg-indigo-50 text-sm font-medium transition">
+          ${teks}
+        </button>
+      `).join('');
+    }
+
+    function jawabMisiQuest(pilihanIdx) {
+      const misi = daftarMisiQuest[misiIndex];
+      const feedback = document.getElementById('quest-feedback');
+
+      if (pilihanIdx === misi.jawabanBenar) {
+        questXP += 100;
+        misiIndex++;
+        document.getElementById('quest-points').innerText = questXP;
+
+        const badgeEl = document.getElementById(`badge-${misiIndex}`);
+        if (badgeEl) {
+          badgeEl.classList.remove('bg-stone-100', 'text-stone-400');
+          badgeEl.classList.add('bg-amber-100', 'text-amber-700', 'border-amber-300');
+        }
+
+        const namaBadge = ['Sejarawan Muda', 'Pemburu Rasa', 'Duta Majapahit'][misiIndex - 1];
+        document.getElementById('quest-badge-title').innerText = `${namaBadge} (${misiIndex}/3 Misi)`;
+        showToast(`<i class="fas fa-medal text-amber-400"></i> +100 XP! Badge "${namaBadge}" terbuka!`, 'bg-indigo-900');
+
+        if (misiIndex === 3) {
+          renderMisiQuest();
+        } else {
+          feedback.innerHTML = `<span class="text-emerald-600"><i class="fas fa-check-circle mr-1"></i> Benar! Memuat misi berikutnya...</span>`;
+          setTimeout(renderMisiQuest, 800);
+        }
+      } else {
+        feedback.innerHTML = `<span class="text-rose-600"><i class="fas fa-lightbulb mr-1"></i> Kurang tepat! Petunjuk: ${misi.petunjuk}</span>`;
+      }
+    }
+
+    function resetQuest() {
+      misiIndex = 0;
+      questXP = 0;
+      document.getElementById('quest-points').innerText = '0';
+      document.getElementById('quest-badge-title').innerText = 'Pemula Majapahit (0/3 Misi)';
+      document.getElementById('quest-reward-box').classList.add('hidden');
+      [1, 2, 3].forEach(i => {
+        const b = document.getElementById(`badge-${i}`);
+        b.classList.add('bg-stone-100', 'text-stone-400');
+        b.classList.remove('bg-amber-100', 'text-amber-700', 'border-amber-300');
+      });
+      renderMisiQuest();
+    }
+
+    function klaimVoucherQuest() {
+      document.getElementById('input-voucher-wa').value = 'MAJAPAHIT5K';
+      terapkanVoucher();
+      bukaModalCheckout();
+    }
+
+    // ==================== FITUR 2 & 4: KATALOG, CUSTOM BUNDLING & DIRECT WA ====================
+    function renderKatalogUMKM(filter = 'all') {
+      const grid = document.getElementById('grid-produk-umkm');
+      document.getElementById('count-all').innerText = produkUMKM.length;
+      let list = produkUMKM;
+
+      if (filter === 'A+') {
+        list = produkUMKM.filter(p => p.ecoRating === 'A+');
+      } else if (filter === 'makanan' || filter === 'jajanan') {
+        list = produkUMKM.filter(p => p.kategori === filter);
+      }
+
+      grid.innerHTML = list.map(p => {
+        const kas2Persen = Math.round(p.harga * 0.02);
+        const ecoColor = p.ecoRating === 'A+' ? 'bg-emerald-600' : 'bg-teal-600';
+
+        return `
+          <div class="bg-white rounded-3xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
+            <div>
+              <div class="overflow-hidden relative h-48 bg-stone-100">
+                <span class="absolute top-3 left-3 z-10 ${ecoColor} text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow">
+                  <i class="fas fa-leaf"></i> Eco-Rating ${p.ecoRating}
+                </span>
+                <img src="${p.gambar}" alt="${p.nama}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='${p.fallback}'">
+              </div>
+              <div class="p-5 pb-2">
+                <p class="text-xs font-semibold text-amber-700 mb-1">${p.umkm} • ${p.lokasi}</p>
+                <h3 class="font-bold text-lg text-stone-900 mb-1">${p.nama}</h3>
+                <p class="text-xs text-emerald-700 font-medium"><i class="fas fa-box-open mr-1"></i> ${p.kemasan}</p>
+              </div>
+            </div>
+            <div class="p-5 pt-4 mt-2 border-t border-stone-100">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xl font-extrabold text-stone-900">${formatRupiah(p.harga)}</span>
+                <span class="text-[11px] font-semibold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-md">+${formatRupiah(kas2Persen)} Kas</span>
+              </div>
+              <div class="grid grid-cols-5 gap-2">
+                <button type="button" onclick="pesanLangsungWA('${p.nama}', ${p.harga}, '${p.umkm}', '${p.cp}')" class="col-span-4 bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                  <i class="fab fa-whatsapp text-sm"></i> Pesan WA Langsung
+                </button>
+                <button type="button" onclick="tambahKeranjang('${p.nama}', ${p.harga}, '${p.umkm}', '${p.cp}')" title="Tambah ke Keranjang" class="col-span-1 bg-stone-100 hover:bg-amber-100 text-stone-700 hover:text-amber-700 rounded-xl flex items-center justify-center transition">
+                  <i class="fas fa-plus text-xs"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterKatalog(tipe, btnEl) {
+      document.querySelectorAll('.katalog-filter-btn').forEach(b => {
+        b.classList.remove('bg-stone-900', 'text-white');
+      });
+      btnEl.classList.add('bg-stone-900', 'text-white');
+      renderKatalogUMKM(tipe);
+    }
+
+    function initCustomBundling() {
+      const s1 = document.getElementById('custom-bundle-1');
+      const s2 = document.getElementById('custom-bundle-2');
+      const optionsHTML = produkUMKM.map((p, idx) => `<option value="${idx}">${p.nama} (${p.umkm}) - ${formatRupiah(p.harga)}</option>`).join('');
+      s1.innerHTML = optionsHTML;
+      s2.innerHTML = optionsHTML;
+      s2.selectedIndex = produkUMKM.length > 1 ? 1 : 0;
+      hitungCustomBundling();
+    }
+
+    function hitungCustomBundling() {
+      const p1 = produkUMKM[document.getElementById('custom-bundle-1').value];
+      const p2 = produkUMKM[document.getElementById('custom-bundle-2').value];
+      const normal = p1.harga + p2.harga;
+      const hemat = Math.max(normal - 3000, 5000);
+      document.getElementById('custom-bundle-normal').innerText = formatRupiah(normal);
+      document.getElementById('custom-bundle-price').innerText = formatRupiah(hemat);
+    }
+
+    function tambahCustomBundling() {
+      const p1 = produkUMKM[document.getElementById('custom-bundle-1').value];
+      const p2 = produkUMKM[document.getElementById('custom-bundle-2').value];
+      if (p1.id === p2.id) {
+        showToast('<i class="fas fa-info-circle text-amber-400"></i> Pilih 2 produk UMKM berbeda untuk kolaborasi!', 'bg-stone-900');
+        return;
+      }
+      const hargaBundling = (p1.harga + p2.harga) - 3000;
+      tambahKeranjang(`Custom Bundling: ${p1.nama} + ${p2.nama}`, hargaBundling, `Kolaborasi ${p1.umkm} & ${p2.umkm}`, p1.cp);
+    }
+
+    // ==================== FITUR 3: KAS KOMUNITAS 2% & KERANJANG WA ====================
+    let saldoKas = parseInt(localStorage.getItem('mojorasa_saldo_kas')) || 2450000;
+    let logKas = JSON.parse(localStorage.getItem('mojorasa_log_kas')) || [
+      { ket: 'Order Bundling Paket Majapahit', nominal: 800, waktu: 'Hari ini' },
+      { ket: 'Order Onde-Onde Bu Cmutt (2 Box)', nominal: 1000, waktu: 'Kemarin' },
+      { ket: 'Order Sambel Wader Pak Karno', nominal: 600, waktu: 'Kemarin' }
+    ];
+
+    function renderKasKomunitas() {
+      document.getElementById('saldo-kas-komunitas').innerText = formatRupiah(saldoKas);
+      const logContainer = document.getElementById('log-kas-list');
+      logContainer.innerHTML = logKas.map(item => {
+        const isNeg = item.nominal < 0;
+        const badgeColor = isNeg ? 'text-rose-700' : 'text-emerald-700';
+        const sign = isNeg ? '-' : '+';
+        return `
+          <div class="flex items-center justify-between bg-amber-50/60 border border-amber-100 px-3.5 py-2 rounded-xl">
+            <div>
+              <p class="font-bold text-stone-800">${item.ket}</p>
+              <span class="text-[10px] text-stone-400">${item.waktu}</span>
+            </div>
+            <span class="font-extrabold ${badgeColor}">${sign}${formatRupiah(Math.abs(item.nominal))}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function catatKasKomunitas(keterangan, nominalKas) {
+      saldoKas += nominalKas;
+      logKas.unshift({ ket: keterangan, nominal: nominalKas, waktu: 'Baru saja' });
+      if (logKas.length > 8) logKas.pop();
+      localStorage.setItem('mojorasa_saldo_kas', saldoKas);
+      localStorage.setItem('mojorasa_log_kas', JSON.stringify(logKas));
+      renderKasKomunitas();
+    }
+
+    function updateSimulasiKas(val) {
+      const nilai = parseInt(val);
+      const kas = Math.round(nilai * 0.02);
+      const umkm = nilai - kas;
+      document.getElementById('sim-total').innerText = formatRupiah(nilai);
+      document.getElementById('sim-umkm').innerText = formatRupiah(umkm);
+      document.getElementById('sim-kas').innerText = formatRupiah(kas);
+    }
+
+    function pesanLangsungWA(namaProduk, harga, namaUMKM, nomorWA) {
+      const kas2Persen = Math.round(harga * 0.02);
+      catatKasKomunitas(`Direct WA: ${namaProduk}`, kas2Persen);
+      showToast(`<i class="fas fa-hand-holding-heart text-amber-400"></i> +${formatRupiah(kas2Persen)} masuk ke Kas Komunitas!`, 'bg-emerald-800');
+
+      const pesan = `Halo *${namaUMKM}* 👋\nSaya ingin memesan lewat *MojoRasa*:\n\n• *Produk*: ${namaProduk}\n• *Harga*: ${formatRupiah(harga)}\n• *Kontribusi Kas Komunitas UMKM (2%)*: ${formatRupiah(kas2Persen)}\n\nMohon info ketersediaan & alamat pengambilannya. Terima kasih!`;
+      window.open(`https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    let keranjang = [];
+    let diskonAktif = 0;
+
+    function tambahKeranjang(nama, harga, umkm, cp) {
+      const existing = keranjang.find(i => i.nama === nama);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        keranjang.push({ nama, harga, umkm, cp, qty: 1 });
+      }
+      updateBadgeKeranjang();
+      renderKeranjang();
+      showToast(`<i class="fas fa-check-circle text-emerald-400"></i> "${nama}" ditambahkan ke Keranjang WA`);
+    }
+
+    function updateBadgeKeranjang() {
+      const totalItem = keranjang.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById('cart-badge').innerText = totalItem;
+      document.getElementById('cart-badge-mobile').innerText = totalItem;
+    }
+
+    function ubahQtyKeranjang(idx, delta) {
+      keranjang[idx].qty += delta;
+      if (keranjang[idx].qty <= 0) {
+        keranjang.splice(idx, 1);
+      }
+      updateBadgeKeranjang();
+      renderKeranjang();
+    }
+
+    function terapkanVoucher() {
+      const kode = document.getElementById('input-voucher-wa').value.trim().toUpperCase();
+      const statusText = document.getElementById('voucher-status-text');
+      if (kode === 'MAJAPAHIT5K') {
+        diskonAktif = 5000;
+        statusText.className = 'text-[11px] mt-1 font-semibold text-emerald-600';
+        statusText.innerText = '✓ Voucher Culture Quest Rp5.000 berhasil diterapkan!';
+      } else {
+        diskonAktif = 0;
+        statusText.className = 'text-[11px] mt-1 font-semibold text-rose-600';
+        statusText.innerText = 'Kode tidak valid. Selesaikan 3 Misi Culture Quest untuk mendapatkan kode MAJAPAHIT5K!';
+      }
+      renderKeranjang();
+    }
+
+    function renderKeranjang() {
+      const container = document.getElementById('list-keranjang');
+      if (keranjang.length === 0) {
+        container.innerHTML = `<p class="text-stone-400 text-center py-6 text-xs">Keranjang masih kosong. Klik tombol <strong>+</strong> pada katalog produk!</p>`;
+        document.getElementById('checkout-subtotal').innerText = 'Rp0';
+        document.getElementById('checkout-kas').innerText = 'Rp0';
+        document.getElementById('checkout-total').innerText = 'Rp0';
+        document.getElementById('row-diskon-voucher').classList.add('hidden');
+        return;
+      }
+
+      let subtotal = 0;
+      container.innerHTML = keranjang.map((item, idx) => {
+        const sub = item.harga * item.qty;
+        subtotal += sub;
+        return `
+          <div class="flex items-center justify-between bg-stone-50 p-3 rounded-xl border border-stone-100">
+            <div class="pr-2">
+              <p class="font-bold text-stone-800 text-xs">${item.nama}</p>
+              <p class="text-[11px] text-stone-500">${item.umkm} • ${formatRupiah(item.harga)}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="ubahQtyKeranjang(${idx}, -1)" class="w-6 h-6 rounded-lg bg-stone-200 hover:bg-stone-300 text-xs font-bold">-</button>
+              <span class="text-xs font-extrabold w-4 text-center">${item.qty}</span>
+              <button type="button" onclick="ubahQtyKeranjang(${idx}, 1)" class="w-6 h-6 rounded-lg bg-amber-200 hover:bg-amber-300 text-xs font-bold">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const rowDiskon = document.getElementById('row-diskon-voucher');
+      if (diskonAktif > 0) {
+        rowDiskon.classList.remove('hidden');
+        rowDiskon.classList.add('flex');
+      } else {
+        rowDiskon.classList.add('hidden');
+      }
+
+      const totalBayar = Math.max(subtotal - diskonAktif, 0);
+      const kas = Math.round(totalBayar * 0.02);
+      document.getElementById('checkout-subtotal').innerText = formatRupiah(subtotal);
+      document.getElementById('checkout-kas').innerText = formatRupiah(kas);
+      document.getElementById('checkout-total').innerText = formatRupiah(totalBayar);
+    }
+
+    function bukaModalCheckout() {
+      renderKeranjang();
+      const modal = document.getElementById('modal-checkout');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function tutupModalCheckout() {
+      const modal = document.getElementById('modal-checkout');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function prosesCheckoutKeranjangWA() {
+      if (keranjang.length === 0) {
+        showToast('<i class="fas fa-exclamation-circle text-amber-400"></i> Pilih minimal 1 produk UMKM terlebih dahulu!', 'bg-stone-900');
+        return;
+      }
+
+      const namaPemesan = document.getElementById('checkout-nama').value.trim() || 'Pelanggan MojoRasa';
+      const alamatPemesan = document.getElementById('checkout-alamat').value.trim() || 'Mojokerto';
+
+      let subtotal = 0;
+      const daftar = keranjang.map((item, i) => {
+        const sub = item.harga * item.qty;
+        subtotal += sub;
+        return `${i + 1}. ${item.nama} (${item.qty}x) - ${formatRupiah(sub)} [${item.umkm}]`;
+      }).join('\n');
+
+      const totalBayar = Math.max(subtotal - diskonAktif, 0);
+      const kas = Math.round(totalBayar * 0.02);
+      const targetWA = keranjang[0].cp || '6285730553648';
+
+      catatKasKomunitas(`Checkout WA (${namaPemesan})`, kas);
+
+      let pesan = `Halo Mitra UMKM *MojoRasa* 👋\nSaya *${namaPemesan}* ingin memesan:\n\n${daftar}\n\n`;
+      if (diskonAktif > 0) {
+        pesan += `• *Diskon Voucher Culture Quest*: -${formatRupiah(diskonAktif)}\n`;
+      }
+      pesan += `• *Total Pembayaran*: ${formatRupiah(totalBayar)}\n`;
+      pesan += `• *Kontribusi Kas Komunitas (2%)*: ${formatRupiah(kas)}\n`;
+      pesan += `• *Alamat Antar*: ${alamatPemesan}\n\nMohon konfirmasinya. Terima kasih!`;
+
+      window.open(`https://wa.me/${targetWA}?text=${encodeURIComponent(pesan)}`, '_blank', 'noopener,noreferrer');
+      tutupModalCheckout();
+    }
+
+    // ==================== FITUR 5: SERVER KOMUNITAS ALA DISCORD (KHUSUS UMKM) ====================
+    let activeChannel = 'pengumuman';
+
+    const discordChannelInfo = {
+      pengumuman: {
+        title: 'pengumuman-koperasi',
+        desc: 'Info resmi pengadaan kemasan Eco-Pack & keputusan rapat paguyuban UMKM Mojokerto.'
+      },
+      kas: {
+        title: 'laporan-kas-2-persen',
+        desc: 'Transparansi audit kas gotong royong 2% dari transaksi Direct-WA.'
+      },
+      bundling: {
+        title: 'kolaborasi-bundling',
+        desc: 'Koordinasi stok menu lintas-warung untuk paket bundling ramah lingkungan.'
+      },
+      obrolan: {
+        title: 'obrolan-mitra-umkm',
+        desc: 'Ruang diskusi internal antar sesama pemilik warung & pelaku UMKM Mojokerto.'
+      }
+    };
+
+    const defaultDiscordMessages = {
+      pengumuman: [
+        {
+          sender: 'Warung Mak Tun',
+          role: 'Ketua Paguyuban',
+          avatar: 'MT',
+          color: 'bg-amber-500 text-stone-950',
+          time: 'Hari ini 08:15',
+          text: '📢 Selamat pagi sedulur UMKM Mojokerto! Dari dana Kas Komunitas 2%, minggu ini kita akan belanja grosir 500 besek bambu & kertas kraft agar semua warung meraih Eco-Rating A+.'
+        },
+        {
+          sender: 'Bu Cmutt (Mojosari)',
+          role: 'Bendahara Kas 2%',
+          avatar: 'BC',
+          color: 'bg-emerald-500 text-stone-950',
+          time: 'Hari ini 08:25',
+          text: 'Siap Bu Tun! Untuk jatah besek bambu kloter pertama sudah dicatat di buku kas koperasi.'
+        }
+      ],
+      kas: [
+        {
+          sender: 'Bu Cmutt (Mojosari)',
+          role: 'Bendahara Kas 2%',
+          avatar: 'BC',
+          color: 'bg-emerald-500 text-stone-950',
+          time: 'Kemarin 19:30',
+          text: '💰 Rekap Kas Komunitas per minggu ini: Saldo mencapai Rp2.450.000. Alokasi Rp250.000 dipakai untuk mensubsidi 50 voucher Culture Quest Gen Z (kode MAJAPAHIT5K).'
+        }
+      ],
+      bundling: [
+        {
+          sender: 'Warung Yacin',
+          role: 'Mitra UMKM',
+          avatar: 'WY',
+          color: 'bg-sky-600 text-white',
+          time: 'Hari ini 09:05',
+          text: 'Stok Es Dawet Gula Aren hari ini ready 40 cup biodegradable! Siap digabung bundling dengan Gado-Gado Mak Tun atau Sate Keong Mak Tin.'
+        },
+        {
+          sender: 'Warung Camelia',
+          role: 'Mitra UMKM',
+          avatar: 'WC',
+          color: 'bg-rose-600 text-white',
+          time: 'Hari ini 09:12',
+          text: 'Mantap! Paket bundling Bakso Camelia + Onde-Onde Bu Cmutt kemarin laris 12 paket lewat tombol Direct WA.'
+        }
+      ],
+      obrolan: [
+        {
+          sender: 'Warung Mak Tun',
+          role: 'Ketua Paguyuban',
+          avatar: 'MT',
+          color: 'bg-amber-500 text-stone-950',
+          time: 'Hari ini 10:00',
+          text: 'Alhamdulillah sejak pakai Direct WA MojoRasa, keuntungan jualan utuh 98% masuk ke warung tanpa potongan aplikasi 20% lagi.'
+        }
+      ]
+    };
+
+    let discordMessages = JSON.parse(localStorage.getItem('mojorasa_discord_msgs_v2')) || defaultDiscordMessages;
+
+    function pilihChannelDiscord(chKey) {
+      activeChannel = chKey;
+      document.querySelectorAll('.discord-ch-btn').forEach(btn => {
+        btn.classList.remove('bg-[#404249]', 'text-white');
+        btn.classList.add('text-slate-400');
+      });
+      const activeBtn = document.getElementById(`ch-btn-${chKey}`);
+      activeBtn.classList.add('bg-[#404249]', 'text-white');
+      activeBtn.classList.remove('text-slate-400');
+
+      const info = discordChannelInfo[chKey];
+      document.getElementById('discord-channel-title').innerHTML = `<i class="fas fa-hashtag text-slate-400"></i> ${info.title}`;
+      document.getElementById('discord-channel-desc').innerText = info.desc;
+      document.getElementById('discord-message-input').placeholder = `Tulis pesan internal UMKM ke #${info.title}...`;
+
+      renderPesanDiscord();
+    }
+
+    function renderPesanDiscord() {
+      const container = document.getElementById('discord-messages-list');
+      const list = discordMessages[activeChannel] || [];
+
+      container.innerHTML = list.map(msg => {
+        let badgeStyle = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+        if (msg.role.includes('Ketua') || msg.role.includes('Bendahara')) {
+          badgeStyle = 'bg-amber-500/20 text-amber-300 border border-amber-500/30';
+        }
+
+        return `
+          <div class="flex items-start gap-3 hover:bg-[#2e3035] p-2 rounded-xl transition">
+            <div class="w-9 h-9 rounded-full ${msg.color} font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+              ${msg.avatar}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-xs text-white">${msg.sender}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${badgeStyle}">${msg.role}</span>
+                <span class="text-[10px] text-slate-400">${msg.time}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-200 mt-1 leading-relaxed break-words">${msg.text}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function kirimPesanDiscord(e) {
+      e.preventDefault();
+      if (!currentUMKM) {
+        bukaModalLoginUMKM();
+        return;
+      }
+
+      const input = document.getElementById('discord-message-input');
+      const teks = input.value.trim();
+      if (!teks) return;
+
+      if (!discordMessages[activeChannel]) discordMessages[activeChannel] = [];
+      discordMessages[activeChannel].push({
+        sender: currentUMKM.nama,
+        role: currentUMKM.role,
+        avatar: currentUMKM.avatar,
+        color: 'bg-amber-500 text-stone-950',
+        time: 'Baru saja',
+        text: teks
+      });
+
+      localStorage.setItem('mojorasa_discord_msgs_v2', JSON.stringify(discordMessages));
+      input.value = '';
+      renderPesanDiscord();
+    }
+
+    // ==================== INISIALISASI HALAMAN ====================
+    renderMisiQuest();
+    renderKatalogUMKM('all');
+    initCustomBundling();
+    renderKasKomunitas();
+    renderPesanDiscord();
+    terapkanStatusAuth();
+  </script>
 </body>
 </html>
